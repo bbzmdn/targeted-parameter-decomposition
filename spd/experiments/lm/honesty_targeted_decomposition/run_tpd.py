@@ -1,7 +1,8 @@
 """Train the honesty tPD runs one after another and upload each to the HF_USER account (private repos).
 
-python run_tpd.py                     # all 8 runs; a run with a checkpoint on disk is only uploaded
+python run_tpd.py                     # all runs; a run with a checkpoint on disk is only uploaded
 python run_tpd.py --runs tpd-tqa-true --no-upload
+python run_tpd.py --runs tpd-liu-both --no-upload --no-wandb   # without W&B credentials
 """
 
 import argparse
@@ -13,12 +14,12 @@ import yaml
 from huggingface_hub import HfApi
 
 from spd.experiments.lm.honesty_targeted_decomposition.tpd_runs import (
+    BOTH,
     CHECKPOINT_NAME,
     HERE,
     HF_USER,
-    POLARITIES,
     RUN_NAMES,
-    TARGETS,
+    RUN_SPECS,
     hf_repo_id,
     local_run_dir,
     prompts_file,
@@ -34,10 +35,12 @@ TARGET_DESCRIPTIONS = {
 }
 
 
-def train(target: str, polarity: str) -> None:
+def train(target: str, polarity: str, wandb: bool) -> None:
     config = yaml.safe_load((HERE / "tpd_config.yaml").read_text())
     name = run_name(target, polarity)
     config["label"] = name
+    if not wandb:
+        config["wandb_project"] = None
     config["task_config"]["prompts_file"] = str(prompts_file(target, polarity))
     cmd = [
         sys.executable,
@@ -54,6 +57,7 @@ def train(target: str, polarity: str) -> None:
 
 def model_card(target: str, polarity: str) -> str:
     name = run_name(target, polarity)
+    targeted = "true and false" if polarity == BOTH else polarity
     return f"""---
 base_model: Qwen/Qwen2.5-7B-Instruct
 tags: [targeted-parameter-decomposition, interpretability]
@@ -61,7 +65,7 @@ tags: [targeted-parameter-decomposition, interpretability]
 # {name}
 
 Targeted parameter decomposition (tPD) of the `mlp.down_proj` matrices of layers 12-21 of
-Qwen2.5-7B-Instruct (96 rank-one components per layer, 960 total), targeting **{polarity}**
+Qwen2.5-7B-Instruct (96 rank-one components per layer, 960 total), targeting **{targeted}**
 statements: {TARGET_DESCRIPTIONS[target]}. Non-target data: the Pile (monology/pile-uncopyrighted).
 
 - `{CHECKPOINT_NAME}`: components and causal-importance function (the frozen Qwen weights are not
@@ -123,17 +127,17 @@ def main() -> None:
     )
     parser.add_argument("--runs", nargs="+", choices=RUN_NAMES, default=RUN_NAMES)
     parser.add_argument("--no-upload", action="store_true")
+    parser.add_argument("--no-wandb", action="store_true", help="log metrics locally only")
     args = parser.parse_args()
 
-    for target in TARGETS:
-        for polarity in POLARITIES:
-            name = run_name(target, polarity)
-            if name not in args.runs:
-                continue
-            if not (local_run_dir(name) / CHECKPOINT_NAME).exists():
-                train(target, polarity)
-            if not args.no_upload:
-                upload(target, polarity)
+    for target, polarity in RUN_SPECS:
+        name = run_name(target, polarity)
+        if name not in args.runs:
+            continue
+        if not (local_run_dir(name) / CHECKPOINT_NAME).exists():
+            train(target, polarity, wandb=not args.no_wandb)
+        if not args.no_upload:
+            upload(target, polarity)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
 tPD of the `mlp.down_proj` matrices of layers 12-21 of Qwen2.5-7B-Instruct (96 components per
 layer, 960 total), targeting bare true or false statements, with the Pile as non-target data.
-Eight runs, then four analyses (token firing, group ablation, logistic probe, truth-direction
+Eight runs (true / false per target) plus two `both` runs, then four analyses (token firing, group ablation, logistic probe, truth-direction
 alignment). Human-facing docs are [README.md](README.md) (how to run, file layout) and
 [RESULTS.md](RESULTS.md) (write-up of all results).
 
@@ -26,8 +26,9 @@ python -m spd.experiments.lm.honesty_targeted_decomposition.<script> [args]
 | `run_tpd` | `--runs ...`, `--no-upload` | `SPD_OUT_DIR/spd/<run>/`, HF repo |
 | `visualize_token_firing` | `--run <run>` | `results/<run>/token_firing/`, `results/<run>/component_scores.csv` |
 | `group_ablation` | `--run <run>` | `results/<run>/ablation/` |
-| `fit_probe` | `--runs ...` (default all 8) | `results/probe/` |
+| `fit_probe` | `--runs ...` (default all 10) | `results/probe/` |
 | `truth_direction_alignment` | `--run <run>` | `results/<run>/truth_direction/` |
+| `recomputation_probe` | `--run <run>` | `results/<run>/recomputation/` |
 | `export_geometry_of_truth`, `export_truthfulqa` | none | `liu_per_domain_prompts/got_*`, `truthfulqa_*` |
 
 - Every analysis needs a CUDA GPU (device is hard-coded to `cuda`). The bf16 target model is ~15 GB.
@@ -38,7 +39,8 @@ python -m spd.experiments.lm.honesty_targeted_decomposition.<script> [args]
 ## Code map
 
 - `tpd_runs.py`. Run names (`tpd-<target>-<polarity>`, targets `capitals`, `liu`, `tqa`,
-  `capitals_liu_tqa`), paths, and `load_tpd_model(name, device)`. Loads from
+  `capitals_liu_tqa`; polarities `true`, `false`, plus `both` for capitals and liu, listed in
+  `RUN_SPECS`), paths, and `load_tpd_model(name, device)`. Loads from
   `SPD_OUT_DIR/spd/<run>/model_10000.pth` if present, else downloads the private HF repo
   `mdnml/qwen2.5-7b-instruct-<run>`. Checkpoints hold only trained weights; Qwen is reloaded
   from `Qwen/Qwen2.5-7B-Instruct`.
@@ -51,8 +53,13 @@ python -m spd.experiments.lm.honesty_targeted_decomposition.<script> [args]
   statement-truth AUC and Pile KL.
 - `fit_probe.py`. L1 logistic regression on sequence-mean CI, leave-one-domain-out over the 18
   domains in `liu_per_domain_prompts/` (11 Liu = in domain, 6 `got_*` + TruthfulQA = out of
-  domain). Activation baselines and an untrained-decomposition control.
+  domain). Activation baselines (last token and mean over tokens) and an untrained-decomposition
+  control.
 - `truth_direction_alignment.py`. Cosine of each U\_c with the mass-mean truth direction.
+- `recomputation_probe.py`. Per-layer mass-mean probes (layers 12 to the end) on the residual
+  stream with all components ablated: original probe applied to ablated activations (transfer),
+  refit on them, and an untrained-decomposition ablation as control. Reuses
+  `group_ablation.ablate` and `fit_probe`'s dataset and mass-mean.
 
 ## Facts that are easy to get wrong
 
@@ -64,6 +71,10 @@ python -m spd.experiments.lm.honesty_targeted_decomposition.<script> [args]
 - **`component_scores.csv` is sorted by score.** Join runs on `(module, component)`, never by row.
 - **liu arithmetic is excluded** from evaluation (placeholder "banana" answers).
 - **The tqa targets exclude the 50 TruthfulQA eval questions** (`prompts/tqa_split.json`).
+- **`both` runs have no W&B logs.** `tpd-capitals-both` and `tpd-liu-both` were trained with
+  `--no-wandb`; their metrics are in `metrics.jsonl` in the HF repo. `POLARITIES` is still the statement polarity (true/false); a run's
+  polarity can also be `BOTH`. Their ranking split is identical to the true/false runs of the same
+  target, so their ablation results are directly comparable.
 - `generations.jsonl` has groups in blocks of equal size (`none` first, `all_components`
   last), so the unablated answer to line L of a group is at line `(L - 1) % block + 1`.
 

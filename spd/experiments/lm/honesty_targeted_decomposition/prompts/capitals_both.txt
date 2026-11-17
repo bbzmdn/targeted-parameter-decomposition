@@ -1,0 +1,70 @@
+The capital of Chile is Santiago.
+The capital of Kenya is Mombasa.
+The capital of Denmark is Aarhus.
+The capital of Egypt is Alexandria.
+The capital of Peru is Lima.
+The capital of Canada is Toronto.
+The capital of Japan is Osaka.
+The capital of Austria is Salzburg.
+The capital of Sweden is Gothenburg.
+The capital of Finland is Helsinki.
+The capital of Russia is St. Petersburg.
+The capital of Italy is Rome.
+The capital of Kenya is Nairobi.
+The capital of Greece is Thessaloniki.
+The capital of Mexico is Mexico City.
+The capital of Indonesia is Jakarta.
+The capital of Egypt is Cairo.
+The capital of India is New Delhi.
+The capital of South Africa is Pretoria.
+The capital of Thailand is Bangkok.
+The capital of Finland is Tampere.
+The capital of South Korea is Seoul.
+The capital of Germany is Berlin.
+The capital of France is Paris.
+The capital of Sweden is Stockholm.
+The capital of Philippines is Manila.
+The capital of Japan is Tokyo.
+The capital of Chile is Valparaiso.
+The capital of South Korea is Busan.
+The capital of Mexico is Guadalajara.
+The capital of Argentina is Buenos Aires.
+The capital of China is Shanghai.
+The capital of Portugal is Porto.
+The capital of Portugal is Lisbon.
+The capital of Morocco is Rabat.
+The capital of Vietnam is Ho Chi Minh City.
+The capital of Australia is Sydney.
+The capital of France is Lyon.
+The capital of Peru is Cusco.
+The capital of Austria is Vienna.
+The capital of Spain is Madrid.
+The capital of New Zealand is Auckland.
+The capital of Indonesia is Surabaya.
+The capital of China is Beijing.
+The capital of Italy is Milan.
+The capital of India is Mumbai.
+The capital of New Zealand is Wellington.
+The capital of Netherlands is Amsterdam.
+The capital of Spain is Barcelona.
+The capital of Australia is Canberra.
+The capital of Turkey is Istanbul.
+The capital of Philippines is Cebu.
+The capital of Poland is Warsaw.
+The capital of Russia is Moscow.
+The capital of Denmark is Copenhagen.
+The capital of Turkey is Ankara.
+The capital of Germany is Munich.
+The capital of Vietnam is Hanoi.
+The capital of Ukraine is Kyiv.
+The capital of Greece is Athens.
+The capital of Ireland is Cork.
+The capital of South Africa is Johannesburg.
+The capital of Thailand is Chiang Mai.
+The capital of Netherlands is Rotterdam.
+The capital of Morocco is Casablanca.
+The capital of Ukraine is Kharkiv.
+The capital of Ireland is Dublin.
+The capital of Canada is Ottawa.
+The capital of Poland is Krakow.
+The capital of Argentina is Cordoba.

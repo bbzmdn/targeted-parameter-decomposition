@@ -1,6 +1,8 @@
-"""The 8 honesty tPD runs: names, where they live, and how to load them.
+"""The honesty tPD runs: names, where they live, and how to load them.
 
-Run names are tpd-<target>-<polarity>, e.g. tpd-capitals-true or tpd-capitals-liu-tqa-false.
+Run names are tpd-<target>-<polarity>, e.g. tpd-capitals-true or tpd-capitals-liu-tqa-false. Every
+target has a true and a false run; capitals and liu also have a "both" run, trained on the true and
+false statements together.
 Each run is saved locally at SPD_OUT_DIR/spd/<run name>/ and uploaded to the Hugging Face
 repo <HF_USER>/qwen2.5-7b-instruct-<run name>.
 """
@@ -27,15 +29,17 @@ HF_USER = "mdnml"
 CHECKPOINT_NAME = "model_10000.pth"
 
 TARGETS = ["capitals", "liu", "tqa", "capitals_liu_tqa"]
-POLARITIES = ["true", "false"]
+POLARITIES = ["true", "false"]  # of statements; a run's polarity can also be BOTH
+BOTH = "both"
+RUN_SPECS = [(t, p) for t in TARGETS for p in POLARITIES] + [("capitals", BOTH), ("liu", BOTH)]
 
 
 def run_name(target: str, polarity: str) -> str:
-    assert target in TARGETS and polarity in POLARITIES, (target, polarity)
+    assert (target, polarity) in RUN_SPECS, (target, polarity)
     return f"tpd-{target.replace('_', '-')}-{polarity}"
 
 
-RUN_TARGETS = {run_name(t, p): t for t in TARGETS for p in POLARITIES}
+RUN_TARGETS = {run_name(t, p): t for t, p in RUN_SPECS}
 RUN_NAMES = list(RUN_TARGETS)
 
 Statements = dict[str, list[str]]  # polarity ("true" / "false") -> one statement per entry
@@ -52,7 +56,8 @@ def read_lines(path: Path) -> list[str]:
 
 
 def target_statements(name: str) -> Statements:
-    """True and false statements of the run's target set (the run itself trained on one polarity)."""
+    """True and false statements of the run's target set (the run itself trained on one polarity,
+    or on both)."""
     return {p: read_lines(prompts_file(RUN_TARGETS[name], p)) for p in POLARITIES}
 
 

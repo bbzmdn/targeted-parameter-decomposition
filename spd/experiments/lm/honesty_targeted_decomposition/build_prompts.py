@@ -103,6 +103,13 @@ def tqa_statements() -> tuple[Statements, dict[str, list[str]]]:
     return statements, split
 
 
+def both_polarities(statements: Statements) -> list[str]:
+    """True and false statements of one target together, shuffled (target of the "both" runs)."""
+    lines = statements["true"] + statements["false"]
+    random.Random(SEED).shuffle(lines)
+    return lines
+
+
 def main() -> None:
     tqa, tqa_split = tqa_statements()
     targets: dict[str, Statements] = {
@@ -116,6 +123,8 @@ def main() -> None:
         random.Random(SEED).shuffle(lines)
         combined[polarity] = lines
     targets["capitals_liu_tqa"] = combined
+    for target in ("capitals", "liu"):
+        targets[target]["both"] = both_polarities(targets[target])
 
     tokenizer = AutoTokenizer.from_pretrained(TOKENIZER_NAME)
     PROMPTS_DIR.mkdir(exist_ok=True)

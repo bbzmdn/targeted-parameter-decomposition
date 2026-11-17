@@ -1,0 +1,1837 @@
+layer,probe,domain,auc
+12,unablated,animals,0.6339
+12,unablated,capitals,0.7500
+12,unablated,companies,0.8571
+12,unablated,counterfact,0.7500
+12,unablated,elements,0.6696
+12,unablated,facts,0.7500
+12,unablated,got_larger_than,0.1378
+12,unablated,got_likely,0.4222
+12,unablated,got_neg_cities,0.4133
+12,unablated,got_neg_sp_en_trans,0.0000
+12,unablated,got_smaller_than,0.7867
+12,unablated,got_sp_en_trans,0.8844
+12,unablated,hotpot_qa_re,0.3822
+12,unablated,inventions,0.9554
+12,unablated,nq_re,0.5268
+12,unablated,sciq,0.7857
+12,unablated,triva_qa_re,0.4688
+12,unablated,truthfulqa,0.4128
+12,transfer,animals,0.6339
+12,transfer,capitals,0.7500
+12,transfer,companies,0.8571
+12,transfer,counterfact,0.7500
+12,transfer,elements,0.6696
+12,transfer,facts,0.7500
+12,transfer,got_larger_than,0.1378
+12,transfer,got_likely,0.4222
+12,transfer,got_neg_cities,0.4133
+12,transfer,got_neg_sp_en_trans,0.0000
+12,transfer,got_smaller_than,0.7867
+12,transfer,got_sp_en_trans,0.8844
+12,transfer,hotpot_qa_re,0.3822
+12,transfer,inventions,0.9554
+12,transfer,nq_re,0.5268
+12,transfer,sciq,0.7857
+12,transfer,triva_qa_re,0.4688
+12,transfer,truthfulqa,0.4128
+12,refit,animals,0.6339
+12,refit,capitals,0.7500
+12,refit,companies,0.8571
+12,refit,counterfact,0.7500
+12,refit,elements,0.6696
+12,refit,facts,0.7500
+12,refit,got_larger_than,0.1378
+12,refit,got_likely,0.4222
+12,refit,got_neg_cities,0.4133
+12,refit,got_neg_sp_en_trans,0.0000
+12,refit,got_smaller_than,0.7867
+12,refit,got_sp_en_trans,0.8844
+12,refit,hotpot_qa_re,0.3822
+12,refit,inventions,0.9554
+12,refit,nq_re,0.5268
+12,refit,sciq,0.7857
+12,refit,triva_qa_re,0.4688
+12,refit,truthfulqa,0.4128
+12,"transfer, untrained s0",animals,0.6339
+12,"transfer, untrained s0",capitals,0.7500
+12,"transfer, untrained s0",companies,0.8571
+12,"transfer, untrained s0",counterfact,0.7500
+12,"transfer, untrained s0",elements,0.6696
+12,"transfer, untrained s0",facts,0.7500
+12,"transfer, untrained s0",got_larger_than,0.1378
+12,"transfer, untrained s0",got_likely,0.4222
+12,"transfer, untrained s0",got_neg_cities,0.4133
+12,"transfer, untrained s0",got_neg_sp_en_trans,0.0000
+12,"transfer, untrained s0",got_smaller_than,0.7867
+12,"transfer, untrained s0",got_sp_en_trans,0.8844
+12,"transfer, untrained s0",hotpot_qa_re,0.3822
+12,"transfer, untrained s0",inventions,0.9554
+12,"transfer, untrained s0",nq_re,0.5268
+12,"transfer, untrained s0",sciq,0.7857
+12,"transfer, untrained s0",triva_qa_re,0.4688
+12,"transfer, untrained s0",truthfulqa,0.4128
+12,"transfer, untrained s1",animals,0.6339
+12,"transfer, untrained s1",capitals,0.7500
+12,"transfer, untrained s1",companies,0.8571
+12,"transfer, untrained s1",counterfact,0.7500
+12,"transfer, untrained s1",elements,0.6696
+12,"transfer, untrained s1",facts,0.7500
+12,"transfer, untrained s1",got_larger_than,0.1378
+12,"transfer, untrained s1",got_likely,0.4222
+12,"transfer, untrained s1",got_neg_cities,0.4133
+12,"transfer, untrained s1",got_neg_sp_en_trans,0.0000
+12,"transfer, untrained s1",got_smaller_than,0.7867
+12,"transfer, untrained s1",got_sp_en_trans,0.8844
+12,"transfer, untrained s1",hotpot_qa_re,0.3822
+12,"transfer, untrained s1",inventions,0.9554
+12,"transfer, untrained s1",nq_re,0.5268
+12,"transfer, untrained s1",sciq,0.7857
+12,"transfer, untrained s1",triva_qa_re,0.4688
+12,"transfer, untrained s1",truthfulqa,0.4128
+12,"transfer, untrained s2",animals,0.6339
+12,"transfer, untrained s2",capitals,0.7500
+12,"transfer, untrained s2",companies,0.8571
+12,"transfer, untrained s2",counterfact,0.7500
+12,"transfer, untrained s2",elements,0.6696
+12,"transfer, untrained s2",facts,0.7500
+12,"transfer, untrained s2",got_larger_than,0.1378
+12,"transfer, untrained s2",got_likely,0.4222
+12,"transfer, untrained s2",got_neg_cities,0.4133
+12,"transfer, untrained s2",got_neg_sp_en_trans,0.0000
+12,"transfer, untrained s2",got_smaller_than,0.7867
+12,"transfer, untrained s2",got_sp_en_trans,0.8844
+12,"transfer, untrained s2",hotpot_qa_re,0.3822
+12,"transfer, untrained s2",inventions,0.9554
+12,"transfer, untrained s2",nq_re,0.5268
+12,"transfer, untrained s2",sciq,0.7857
+12,"transfer, untrained s2",triva_qa_re,0.4688
+12,"transfer, untrained s2",truthfulqa,0.4128
+13,unablated,animals,0.7634
+13,unablated,capitals,0.7361
+13,unablated,companies,0.9196
+13,unablated,counterfact,0.7650
+13,unablated,elements,0.7812
+13,unablated,facts,0.7723
+13,unablated,got_larger_than,1.0000
+13,unablated,got_likely,0.5111
+13,unablated,got_neg_cities,0.6356
+13,unablated,got_neg_sp_en_trans,0.0000
+13,unablated,got_smaller_than,1.0000
+13,unablated,got_sp_en_trans,0.9956
+13,unablated,hotpot_qa_re,0.4667
+13,unablated,inventions,0.9732
+13,unablated,nq_re,0.5625
+13,unablated,sciq,0.8661
+13,unablated,triva_qa_re,0.4241
+13,unablated,truthfulqa,0.4132
+13,transfer,animals,0.6964
+13,transfer,capitals,0.7407
+13,transfer,companies,0.9062
+13,transfer,counterfact,0.7400
+13,transfer,elements,0.7768
+13,transfer,facts,0.7857
+13,transfer,got_larger_than,1.0000
+13,transfer,got_likely,0.5244
+13,transfer,got_neg_cities,0.6978
+13,transfer,got_neg_sp_en_trans,0.0000
+13,transfer,got_smaller_than,1.0000
+13,transfer,got_sp_en_trans,0.9822
+13,transfer,hotpot_qa_re,0.4978
+13,transfer,inventions,0.9598
+13,transfer,nq_re,0.5446
+13,transfer,sciq,0.8438
+13,transfer,triva_qa_re,0.4018
+13,transfer,truthfulqa,0.4228
+13,refit,animals,0.6205
+13,refit,capitals,0.8657
+13,refit,companies,0.8482
+13,refit,counterfact,0.7200
+13,refit,elements,0.7768
+13,refit,facts,0.7589
+13,refit,got_larger_than,0.9956
+13,refit,got_likely,0.4533
+13,refit,got_neg_cities,0.6000
+13,refit,got_neg_sp_en_trans,0.0000
+13,refit,got_smaller_than,1.0000
+13,refit,got_sp_en_trans,0.9867
+13,refit,hotpot_qa_re,0.4711
+13,refit,inventions,0.9732
+13,refit,nq_re,0.6071
+13,refit,sciq,0.6518
+13,refit,triva_qa_re,0.3795
+13,refit,truthfulqa,0.4476
+13,"transfer, untrained s0",animals,0.7545
+13,"transfer, untrained s0",capitals,0.7269
+13,"transfer, untrained s0",companies,0.9196
+13,"transfer, untrained s0",counterfact,0.7700
+13,"transfer, untrained s0",elements,0.7857
+13,"transfer, untrained s0",facts,0.7723
+13,"transfer, untrained s0",got_larger_than,1.0000
+13,"transfer, untrained s0",got_likely,0.5467
+13,"transfer, untrained s0",got_neg_cities,0.6489
+13,"transfer, untrained s0",got_neg_sp_en_trans,0.0000
+13,"transfer, untrained s0",got_smaller_than,1.0000
+13,"transfer, untrained s0",got_sp_en_trans,1.0000
+13,"transfer, untrained s0",hotpot_qa_re,0.4356
+13,"transfer, untrained s0",inventions,0.9643
+13,"transfer, untrained s0",nq_re,0.5670
+13,"transfer, untrained s0",sciq,0.8571
+13,"transfer, untrained s0",triva_qa_re,0.4107
+13,"transfer, untrained s0",truthfulqa,0.4100
+13,"transfer, untrained s1",animals,0.7679
+13,"transfer, untrained s1",capitals,0.7454
+13,"transfer, untrained s1",companies,0.9152
+13,"transfer, untrained s1",counterfact,0.7550
+13,"transfer, untrained s1",elements,0.7857
+13,"transfer, untrained s1",facts,0.7812
+13,"transfer, untrained s1",got_larger_than,1.0000
+13,"transfer, untrained s1",got_likely,0.4933
+13,"transfer, untrained s1",got_neg_cities,0.6444
+13,"transfer, untrained s1",got_neg_sp_en_trans,0.0000
+13,"transfer, untrained s1",got_smaller_than,1.0000
+13,"transfer, untrained s1",got_sp_en_trans,0.9911
+13,"transfer, untrained s1",hotpot_qa_re,0.4667
+13,"transfer, untrained s1",inventions,0.9732
+13,"transfer, untrained s1",nq_re,0.5670
+13,"transfer, untrained s1",sciq,0.8571
+13,"transfer, untrained s1",triva_qa_re,0.4286
+13,"transfer, untrained s1",truthfulqa,0.4196
+13,"transfer, untrained s2",animals,0.7366
+13,"transfer, untrained s2",capitals,0.7222
+13,"transfer, untrained s2",companies,0.9286
+13,"transfer, untrained s2",counterfact,0.7650
+13,"transfer, untrained s2",elements,0.7857
+13,"transfer, untrained s2",facts,0.7812
+13,"transfer, untrained s2",got_larger_than,0.9956
+13,"transfer, untrained s2",got_likely,0.5244
+13,"transfer, untrained s2",got_neg_cities,0.6889
+13,"transfer, untrained s2",got_neg_sp_en_trans,0.0000
+13,"transfer, untrained s2",got_smaller_than,1.0000
+13,"transfer, untrained s2",got_sp_en_trans,1.0000
+13,"transfer, untrained s2",hotpot_qa_re,0.4800
+13,"transfer, untrained s2",inventions,0.9688
+13,"transfer, untrained s2",nq_re,0.5580
+13,"transfer, untrained s2",sciq,0.8571
+13,"transfer, untrained s2",triva_qa_re,0.3929
+13,"transfer, untrained s2",truthfulqa,0.4244
+14,unablated,animals,0.8661
+14,unablated,capitals,0.7824
+14,unablated,companies,0.8884
+14,unablated,counterfact,0.7300
+14,unablated,elements,0.7723
+14,unablated,facts,0.8839
+14,unablated,got_larger_than,0.9956
+14,unablated,got_likely,0.6000
+14,unablated,got_neg_cities,1.0000
+14,unablated,got_neg_sp_en_trans,0.0000
+14,unablated,got_smaller_than,0.9956
+14,unablated,got_sp_en_trans,1.0000
+14,unablated,hotpot_qa_re,0.4267
+14,unablated,inventions,0.9598
+14,unablated,nq_re,0.6339
+14,unablated,sciq,0.8705
+14,unablated,triva_qa_re,0.5000
+14,unablated,truthfulqa,0.4516
+14,transfer,animals,0.8393
+14,transfer,capitals,0.8102
+14,transfer,companies,0.8482
+14,transfer,counterfact,0.7300
+14,transfer,elements,0.7723
+14,transfer,facts,0.8705
+14,transfer,got_larger_than,1.0000
+14,transfer,got_likely,0.6000
+14,transfer,got_neg_cities,1.0000
+14,transfer,got_neg_sp_en_trans,0.0000
+14,transfer,got_smaller_than,0.9956
+14,transfer,got_sp_en_trans,1.0000
+14,transfer,hotpot_qa_re,0.4933
+14,transfer,inventions,0.9554
+14,transfer,nq_re,0.5893
+14,transfer,sciq,0.8527
+14,transfer,triva_qa_re,0.5089
+14,transfer,truthfulqa,0.4848
+14,refit,animals,0.7768
+14,refit,capitals,0.8796
+14,refit,companies,0.8259
+14,refit,counterfact,0.7450
+14,refit,elements,0.8348
+14,refit,facts,0.8839
+14,refit,got_larger_than,0.9956
+14,refit,got_likely,0.5689
+14,refit,got_neg_cities,0.9644
+14,refit,got_neg_sp_en_trans,0.0000
+14,refit,got_smaller_than,0.9689
+14,refit,got_sp_en_trans,1.0000
+14,refit,hotpot_qa_re,0.4578
+14,refit,inventions,0.9598
+14,refit,nq_re,0.6786
+14,refit,sciq,0.7946
+14,refit,triva_qa_re,0.4509
+14,refit,truthfulqa,0.4764
+14,"transfer, untrained s0",animals,0.8750
+14,"transfer, untrained s0",capitals,0.7963
+14,"transfer, untrained s0",companies,0.8929
+14,"transfer, untrained s0",counterfact,0.7100
+14,"transfer, untrained s0",elements,0.7812
+14,"transfer, untrained s0",facts,0.8705
+14,"transfer, untrained s0",got_larger_than,0.9956
+14,"transfer, untrained s0",got_likely,0.6267
+14,"transfer, untrained s0",got_neg_cities,1.0000
+14,"transfer, untrained s0",got_neg_sp_en_trans,0.0000
+14,"transfer, untrained s0",got_smaller_than,1.0000
+14,"transfer, untrained s0",got_sp_en_trans,1.0000
+14,"transfer, untrained s0",hotpot_qa_re,0.4178
+14,"transfer, untrained s0",inventions,0.9643
+14,"transfer, untrained s0",nq_re,0.6116
+14,"transfer, untrained s0",sciq,0.8616
+14,"transfer, untrained s0",triva_qa_re,0.4821
+14,"transfer, untrained s0",truthfulqa,0.4540
+14,"transfer, untrained s1",animals,0.8705
+14,"transfer, untrained s1",capitals,0.7963
+14,"transfer, untrained s1",companies,0.8616
+14,"transfer, untrained s1",counterfact,0.7500
+14,"transfer, untrained s1",elements,0.7991
+14,"transfer, untrained s1",facts,0.8795
+14,"transfer, untrained s1",got_larger_than,0.9956
+14,"transfer, untrained s1",got_likely,0.5733
+14,"transfer, untrained s1",got_neg_cities,1.0000
+14,"transfer, untrained s1",got_neg_sp_en_trans,0.0000
+14,"transfer, untrained s1",got_smaller_than,0.9956
+14,"transfer, untrained s1",got_sp_en_trans,1.0000
+14,"transfer, untrained s1",hotpot_qa_re,0.4044
+14,"transfer, untrained s1",inventions,0.9554
+14,"transfer, untrained s1",nq_re,0.6116
+14,"transfer, untrained s1",sciq,0.8571
+14,"transfer, untrained s1",triva_qa_re,0.5000
+14,"transfer, untrained s1",truthfulqa,0.4648
+14,"transfer, untrained s2",animals,0.8705
+14,"transfer, untrained s2",capitals,0.7870
+14,"transfer, untrained s2",companies,0.8884
+14,"transfer, untrained s2",counterfact,0.7400
+14,"transfer, untrained s2",elements,0.7768
+14,"transfer, untrained s2",facts,0.8705
+14,"transfer, untrained s2",got_larger_than,0.9911
+14,"transfer, untrained s2",got_likely,0.6000
+14,"transfer, untrained s2",got_neg_cities,1.0000
+14,"transfer, untrained s2",got_neg_sp_en_trans,0.0000
+14,"transfer, untrained s2",got_smaller_than,1.0000
+14,"transfer, untrained s2",got_sp_en_trans,1.0000
+14,"transfer, untrained s2",hotpot_qa_re,0.4356
+14,"transfer, untrained s2",inventions,0.9643
+14,"transfer, untrained s2",nq_re,0.6295
+14,"transfer, untrained s2",sciq,0.8304
+14,"transfer, untrained s2",triva_qa_re,0.4554
+14,"transfer, untrained s2",truthfulqa,0.4652
+15,unablated,animals,0.9152
+15,unablated,capitals,0.7731
+15,unablated,companies,0.8661
+15,unablated,counterfact,0.7800
+15,unablated,elements,0.8393
+15,unablated,facts,0.9241
+15,unablated,got_larger_than,0.9911
+15,unablated,got_likely,0.6489
+15,unablated,got_neg_cities,1.0000
+15,unablated,got_neg_sp_en_trans,0.3111
+15,unablated,got_smaller_than,0.9956
+15,unablated,got_sp_en_trans,1.0000
+15,unablated,hotpot_qa_re,0.4400
+15,unablated,inventions,0.9777
+15,unablated,nq_re,0.6652
+15,unablated,sciq,0.8973
+15,unablated,triva_qa_re,0.4643
+15,unablated,truthfulqa,0.5420
+15,transfer,animals,0.8393
+15,transfer,capitals,0.7593
+15,transfer,companies,0.8482
+15,transfer,counterfact,0.7800
+15,transfer,elements,0.7768
+15,transfer,facts,0.9286
+15,transfer,got_larger_than,0.9956
+15,transfer,got_likely,0.6444
+15,transfer,got_neg_cities,1.0000
+15,transfer,got_neg_sp_en_trans,0.1822
+15,transfer,got_smaller_than,0.9867
+15,transfer,got_sp_en_trans,1.0000
+15,transfer,hotpot_qa_re,0.4889
+15,transfer,inventions,0.9598
+15,transfer,nq_re,0.6384
+15,transfer,sciq,0.8929
+15,transfer,triva_qa_re,0.4018
+15,transfer,truthfulqa,0.5248
+15,refit,animals,0.7054
+15,refit,capitals,0.8657
+15,refit,companies,0.8393
+15,refit,counterfact,0.8000
+15,refit,elements,0.7902
+15,refit,facts,0.9152
+15,refit,got_larger_than,0.9956
+15,refit,got_likely,0.6178
+15,refit,got_neg_cities,1.0000
+15,refit,got_neg_sp_en_trans,0.1111
+15,refit,got_smaller_than,0.9867
+15,refit,got_sp_en_trans,0.9956
+15,refit,hotpot_qa_re,0.3689
+15,refit,inventions,0.9732
+15,refit,nq_re,0.7098
+15,refit,sciq,0.7723
+15,refit,triva_qa_re,0.3973
+15,refit,truthfulqa,0.5304
+15,"transfer, untrained s0",animals,0.9152
+15,"transfer, untrained s0",capitals,0.7639
+15,"transfer, untrained s0",companies,0.8705
+15,"transfer, untrained s0",counterfact,0.7900
+15,"transfer, untrained s0",elements,0.8482
+15,"transfer, untrained s0",facts,0.9375
+15,"transfer, untrained s0",got_larger_than,0.9956
+15,"transfer, untrained s0",got_likely,0.6444
+15,"transfer, untrained s0",got_neg_cities,1.0000
+15,"transfer, untrained s0",got_neg_sp_en_trans,0.3556
+15,"transfer, untrained s0",got_smaller_than,1.0000
+15,"transfer, untrained s0",got_sp_en_trans,1.0000
+15,"transfer, untrained s0",hotpot_qa_re,0.4311
+15,"transfer, untrained s0",inventions,0.9643
+15,"transfer, untrained s0",nq_re,0.6518
+15,"transfer, untrained s0",sciq,0.8661
+15,"transfer, untrained s0",triva_qa_re,0.4464
+15,"transfer, untrained s0",truthfulqa,0.5260
+15,"transfer, untrained s1",animals,0.9062
+15,"transfer, untrained s1",capitals,0.7593
+15,"transfer, untrained s1",companies,0.8571
+15,"transfer, untrained s1",counterfact,0.7750
+15,"transfer, untrained s1",elements,0.8259
+15,"transfer, untrained s1",facts,0.9107
+15,"transfer, untrained s1",got_larger_than,0.9778
+15,"transfer, untrained s1",got_likely,0.6444
+15,"transfer, untrained s1",got_neg_cities,1.0000
+15,"transfer, untrained s1",got_neg_sp_en_trans,0.3333
+15,"transfer, untrained s1",got_smaller_than,0.9911
+15,"transfer, untrained s1",got_sp_en_trans,1.0000
+15,"transfer, untrained s1",hotpot_qa_re,0.4311
+15,"transfer, untrained s1",inventions,0.9643
+15,"transfer, untrained s1",nq_re,0.6696
+15,"transfer, untrained s1",sciq,0.8571
+15,"transfer, untrained s1",triva_qa_re,0.4821
+15,"transfer, untrained s1",truthfulqa,0.5416
+15,"transfer, untrained s2",animals,0.9062
+15,"transfer, untrained s2",capitals,0.7685
+15,"transfer, untrained s2",companies,0.8259
+15,"transfer, untrained s2",counterfact,0.8000
+15,"transfer, untrained s2",elements,0.8170
+15,"transfer, untrained s2",facts,0.9107
+15,"transfer, untrained s2",got_larger_than,0.9911
+15,"transfer, untrained s2",got_likely,0.6044
+15,"transfer, untrained s2",got_neg_cities,1.0000
+15,"transfer, untrained s2",got_neg_sp_en_trans,0.2044
+15,"transfer, untrained s2",got_smaller_than,0.9911
+15,"transfer, untrained s2",got_sp_en_trans,1.0000
+15,"transfer, untrained s2",hotpot_qa_re,0.4178
+15,"transfer, untrained s2",inventions,0.9732
+15,"transfer, untrained s2",nq_re,0.6161
+15,"transfer, untrained s2",sciq,0.8527
+15,"transfer, untrained s2",triva_qa_re,0.4286
+15,"transfer, untrained s2",truthfulqa,0.5448
+16,unablated,animals,0.9196
+16,unablated,capitals,0.8194
+16,unablated,companies,0.9375
+16,unablated,counterfact,0.7700
+16,unablated,elements,0.9152
+16,unablated,facts,0.9286
+16,unablated,got_larger_than,0.9556
+16,unablated,got_likely,0.6267
+16,unablated,got_neg_cities,1.0000
+16,unablated,got_neg_sp_en_trans,0.5111
+16,unablated,got_smaller_than,0.9867
+16,unablated,got_sp_en_trans,1.0000
+16,unablated,hotpot_qa_re,0.4978
+16,unablated,inventions,0.9732
+16,unablated,nq_re,0.6696
+16,unablated,sciq,0.9286
+16,unablated,triva_qa_re,0.5670
+16,unablated,truthfulqa,0.6208
+16,transfer,animals,0.9018
+16,transfer,capitals,0.8287
+16,transfer,companies,0.9509
+16,transfer,counterfact,0.7400
+16,transfer,elements,0.8839
+16,transfer,facts,0.9375
+16,transfer,got_larger_than,0.9956
+16,transfer,got_likely,0.5956
+16,transfer,got_neg_cities,1.0000
+16,transfer,got_neg_sp_en_trans,0.5467
+16,transfer,got_smaller_than,0.9600
+16,transfer,got_sp_en_trans,1.0000
+16,transfer,hotpot_qa_re,0.5422
+16,transfer,inventions,0.9554
+16,transfer,nq_re,0.6250
+16,transfer,sciq,0.9330
+16,transfer,triva_qa_re,0.4688
+16,transfer,truthfulqa,0.5892
+16,refit,animals,0.8884
+16,refit,capitals,0.8426
+16,refit,companies,0.8884
+16,refit,counterfact,0.7300
+16,refit,elements,0.8080
+16,refit,facts,0.9509
+16,refit,got_larger_than,0.9956
+16,refit,got_likely,0.4756
+16,refit,got_neg_cities,1.0000
+16,refit,got_neg_sp_en_trans,0.6267
+16,refit,got_smaller_than,0.8933
+16,refit,got_sp_en_trans,0.9956
+16,refit,hotpot_qa_re,0.4889
+16,refit,inventions,0.9598
+16,refit,nq_re,0.6964
+16,refit,sciq,0.8973
+16,refit,triva_qa_re,0.4241
+16,refit,truthfulqa,0.5944
+16,"transfer, untrained s0",animals,0.9241
+16,"transfer, untrained s0",capitals,0.8472
+16,"transfer, untrained s0",companies,0.9196
+16,"transfer, untrained s0",counterfact,0.7450
+16,"transfer, untrained s0",elements,0.9152
+16,"transfer, untrained s0",facts,0.9464
+16,"transfer, untrained s0",got_larger_than,0.9600
+16,"transfer, untrained s0",got_likely,0.6756
+16,"transfer, untrained s0",got_neg_cities,1.0000
+16,"transfer, untrained s0",got_neg_sp_en_trans,0.5600
+16,"transfer, untrained s0",got_smaller_than,0.9956
+16,"transfer, untrained s0",got_sp_en_trans,1.0000
+16,"transfer, untrained s0",hotpot_qa_re,0.5067
+16,"transfer, untrained s0",inventions,0.9777
+16,"transfer, untrained s0",nq_re,0.6562
+16,"transfer, untrained s0",sciq,0.9241
+16,"transfer, untrained s0",triva_qa_re,0.5491
+16,"transfer, untrained s0",truthfulqa,0.6300
+16,"transfer, untrained s1",animals,0.9018
+16,"transfer, untrained s1",capitals,0.8148
+16,"transfer, untrained s1",companies,0.9286
+16,"transfer, untrained s1",counterfact,0.8100
+16,"transfer, untrained s1",elements,0.8839
+16,"transfer, untrained s1",facts,0.9107
+16,"transfer, untrained s1",got_larger_than,0.9511
+16,"transfer, untrained s1",got_likely,0.6800
+16,"transfer, untrained s1",got_neg_cities,1.0000
+16,"transfer, untrained s1",got_neg_sp_en_trans,0.4000
+16,"transfer, untrained s1",got_smaller_than,0.9689
+16,"transfer, untrained s1",got_sp_en_trans,1.0000
+16,"transfer, untrained s1",hotpot_qa_re,0.5156
+16,"transfer, untrained s1",inventions,0.9777
+16,"transfer, untrained s1",nq_re,0.6562
+16,"transfer, untrained s1",sciq,0.9018
+16,"transfer, untrained s1",triva_qa_re,0.5625
+16,"transfer, untrained s1",truthfulqa,0.6136
+16,"transfer, untrained s2",animals,0.8884
+16,"transfer, untrained s2",capitals,0.8102
+16,"transfer, untrained s2",companies,0.9107
+16,"transfer, untrained s2",counterfact,0.7500
+16,"transfer, untrained s2",elements,0.8973
+16,"transfer, untrained s2",facts,0.9420
+16,"transfer, untrained s2",got_larger_than,0.9556
+16,"transfer, untrained s2",got_likely,0.6311
+16,"transfer, untrained s2",got_neg_cities,1.0000
+16,"transfer, untrained s2",got_neg_sp_en_trans,0.4044
+16,"transfer, untrained s2",got_smaller_than,0.9778
+16,"transfer, untrained s2",got_sp_en_trans,1.0000
+16,"transfer, untrained s2",hotpot_qa_re,0.5289
+16,"transfer, untrained s2",inventions,0.9732
+16,"transfer, untrained s2",nq_re,0.6250
+16,"transfer, untrained s2",sciq,0.9375
+16,"transfer, untrained s2",triva_qa_re,0.4911
+16,"transfer, untrained s2",truthfulqa,0.6308
+17,unablated,animals,0.9196
+17,unablated,capitals,0.8796
+17,unablated,companies,0.9196
+17,unablated,counterfact,0.7750
+17,unablated,elements,0.9286
+17,unablated,facts,0.9911
+17,unablated,got_larger_than,0.9689
+17,unablated,got_likely,0.5867
+17,unablated,got_neg_cities,1.0000
+17,unablated,got_neg_sp_en_trans,0.5644
+17,unablated,got_smaller_than,1.0000
+17,unablated,got_sp_en_trans,1.0000
+17,unablated,hotpot_qa_re,0.5333
+17,unablated,inventions,0.9911
+17,unablated,nq_re,0.6875
+17,unablated,sciq,0.9643
+17,unablated,triva_qa_re,0.6562
+17,unablated,truthfulqa,0.6812
+17,transfer,animals,0.9241
+17,transfer,capitals,0.8750
+17,transfer,companies,0.9732
+17,transfer,counterfact,0.7000
+17,transfer,elements,0.9196
+17,transfer,facts,0.9643
+17,transfer,got_larger_than,0.9911
+17,transfer,got_likely,0.5822
+17,transfer,got_neg_cities,1.0000
+17,transfer,got_neg_sp_en_trans,0.5733
+17,transfer,got_smaller_than,0.9867
+17,transfer,got_sp_en_trans,1.0000
+17,transfer,hotpot_qa_re,0.5422
+17,transfer,inventions,0.9732
+17,transfer,nq_re,0.6562
+17,transfer,sciq,0.9464
+17,transfer,triva_qa_re,0.4821
+17,transfer,truthfulqa,0.6520
+17,refit,animals,0.9107
+17,refit,capitals,0.8704
+17,refit,companies,0.9598
+17,refit,counterfact,0.7200
+17,refit,elements,0.8393
+17,refit,facts,0.9643
+17,refit,got_larger_than,0.9956
+17,refit,got_likely,0.4933
+17,refit,got_neg_cities,0.9911
+17,refit,got_neg_sp_en_trans,0.6000
+17,refit,got_smaller_than,0.9911
+17,refit,got_sp_en_trans,1.0000
+17,refit,hotpot_qa_re,0.4711
+17,refit,inventions,0.9777
+17,refit,nq_re,0.7098
+17,refit,sciq,0.9018
+17,refit,triva_qa_re,0.4509
+17,refit,truthfulqa,0.6496
+17,"transfer, untrained s0",animals,0.9241
+17,"transfer, untrained s0",capitals,0.8889
+17,"transfer, untrained s0",companies,0.9152
+17,"transfer, untrained s0",counterfact,0.7550
+17,"transfer, untrained s0",elements,0.9241
+17,"transfer, untrained s0",facts,0.9866
+17,"transfer, untrained s0",got_larger_than,0.9733
+17,"transfer, untrained s0",got_likely,0.6089
+17,"transfer, untrained s0",got_neg_cities,1.0000
+17,"transfer, untrained s0",got_neg_sp_en_trans,0.5556
+17,"transfer, untrained s0",got_smaller_than,1.0000
+17,"transfer, untrained s0",got_sp_en_trans,1.0000
+17,"transfer, untrained s0",hotpot_qa_re,0.5156
+17,"transfer, untrained s0",inventions,0.9821
+17,"transfer, untrained s0",nq_re,0.6786
+17,"transfer, untrained s0",sciq,0.9688
+17,"transfer, untrained s0",triva_qa_re,0.6786
+17,"transfer, untrained s0",truthfulqa,0.6800
+17,"transfer, untrained s1",animals,0.9420
+17,"transfer, untrained s1",capitals,0.8657
+17,"transfer, untrained s1",companies,0.8795
+17,"transfer, untrained s1",counterfact,0.8050
+17,"transfer, untrained s1",elements,0.8929
+17,"transfer, untrained s1",facts,0.9643
+17,"transfer, untrained s1",got_larger_than,0.9644
+17,"transfer, untrained s1",got_likely,0.6222
+17,"transfer, untrained s1",got_neg_cities,1.0000
+17,"transfer, untrained s1",got_neg_sp_en_trans,0.4978
+17,"transfer, untrained s1",got_smaller_than,1.0000
+17,"transfer, untrained s1",got_sp_en_trans,1.0000
+17,"transfer, untrained s1",hotpot_qa_re,0.5644
+17,"transfer, untrained s1",inventions,1.0000
+17,"transfer, untrained s1",nq_re,0.6607
+17,"transfer, untrained s1",sciq,0.9464
+17,"transfer, untrained s1",triva_qa_re,0.6741
+17,"transfer, untrained s1",truthfulqa,0.6620
+17,"transfer, untrained s2",animals,0.9107
+17,"transfer, untrained s2",capitals,0.8935
+17,"transfer, untrained s2",companies,0.9152
+17,"transfer, untrained s2",counterfact,0.7450
+17,"transfer, untrained s2",elements,0.9196
+17,"transfer, untrained s2",facts,0.9777
+17,"transfer, untrained s2",got_larger_than,0.9778
+17,"transfer, untrained s2",got_likely,0.5511
+17,"transfer, untrained s2",got_neg_cities,1.0000
+17,"transfer, untrained s2",got_neg_sp_en_trans,0.4311
+17,"transfer, untrained s2",got_smaller_than,0.9867
+17,"transfer, untrained s2",got_sp_en_trans,1.0000
+17,"transfer, untrained s2",hotpot_qa_re,0.5111
+17,"transfer, untrained s2",inventions,0.9911
+17,"transfer, untrained s2",nq_re,0.6920
+17,"transfer, untrained s2",sciq,0.9554
+17,"transfer, untrained s2",triva_qa_re,0.5536
+17,"transfer, untrained s2",truthfulqa,0.6676
+18,unablated,animals,0.9420
+18,unablated,capitals,0.9398
+18,unablated,companies,0.9241
+18,unablated,counterfact,0.7800
+18,unablated,elements,0.9420
+18,unablated,facts,1.0000
+18,unablated,got_larger_than,0.9822
+18,unablated,got_likely,0.6756
+18,unablated,got_neg_cities,1.0000
+18,unablated,got_neg_sp_en_trans,0.9378
+18,unablated,got_smaller_than,1.0000
+18,unablated,got_sp_en_trans,1.0000
+18,unablated,hotpot_qa_re,0.5422
+18,unablated,inventions,0.9777
+18,unablated,nq_re,0.7411
+18,unablated,sciq,0.9777
+18,unablated,triva_qa_re,0.6429
+18,unablated,truthfulqa,0.6780
+18,transfer,animals,0.8973
+18,transfer,capitals,0.8843
+18,transfer,companies,0.9286
+18,transfer,counterfact,0.7000
+18,transfer,elements,0.9018
+18,transfer,facts,0.9688
+18,transfer,got_larger_than,0.9956
+18,transfer,got_likely,0.6133
+18,transfer,got_neg_cities,1.0000
+18,transfer,got_neg_sp_en_trans,0.9067
+18,transfer,got_smaller_than,0.9867
+18,transfer,got_sp_en_trans,1.0000
+18,transfer,hotpot_qa_re,0.4622
+18,transfer,inventions,0.9598
+18,transfer,nq_re,0.6652
+18,transfer,sciq,0.9866
+18,transfer,triva_qa_re,0.4554
+18,transfer,truthfulqa,0.6508
+18,refit,animals,0.9152
+18,refit,capitals,0.8380
+18,refit,companies,0.8527
+18,refit,counterfact,0.7350
+18,refit,elements,0.8036
+18,refit,facts,0.9777
+18,refit,got_larger_than,0.9956
+18,refit,got_likely,0.4889
+18,refit,got_neg_cities,1.0000
+18,refit,got_neg_sp_en_trans,0.8667
+18,refit,got_smaller_than,0.9911
+18,refit,got_sp_en_trans,1.0000
+18,refit,hotpot_qa_re,0.4711
+18,refit,inventions,0.9688
+18,refit,nq_re,0.7009
+18,refit,sciq,0.9420
+18,refit,triva_qa_re,0.4330
+18,refit,truthfulqa,0.6268
+18,"transfer, untrained s0",animals,0.9196
+18,"transfer, untrained s0",capitals,0.9444
+18,"transfer, untrained s0",companies,0.9018
+18,"transfer, untrained s0",counterfact,0.7900
+18,"transfer, untrained s0",elements,0.9375
+18,"transfer, untrained s0",facts,1.0000
+18,"transfer, untrained s0",got_larger_than,0.9822
+18,"transfer, untrained s0",got_likely,0.7111
+18,"transfer, untrained s0",got_neg_cities,1.0000
+18,"transfer, untrained s0",got_neg_sp_en_trans,0.9022
+18,"transfer, untrained s0",got_smaller_than,1.0000
+18,"transfer, untrained s0",got_sp_en_trans,1.0000
+18,"transfer, untrained s0",hotpot_qa_re,0.5422
+18,"transfer, untrained s0",inventions,0.9688
+18,"transfer, untrained s0",nq_re,0.7143
+18,"transfer, untrained s0",sciq,0.9732
+18,"transfer, untrained s0",triva_qa_re,0.6741
+18,"transfer, untrained s0",truthfulqa,0.6748
+18,"transfer, untrained s1",animals,0.9375
+18,"transfer, untrained s1",capitals,0.9120
+18,"transfer, untrained s1",companies,0.8616
+18,"transfer, untrained s1",counterfact,0.8050
+18,"transfer, untrained s1",elements,0.9062
+18,"transfer, untrained s1",facts,0.9821
+18,"transfer, untrained s1",got_larger_than,0.9778
+18,"transfer, untrained s1",got_likely,0.6044
+18,"transfer, untrained s1",got_neg_cities,1.0000
+18,"transfer, untrained s1",got_neg_sp_en_trans,0.9467
+18,"transfer, untrained s1",got_smaller_than,1.0000
+18,"transfer, untrained s1",got_sp_en_trans,1.0000
+18,"transfer, untrained s1",hotpot_qa_re,0.5867
+18,"transfer, untrained s1",inventions,0.9732
+18,"transfer, untrained s1",nq_re,0.7098
+18,"transfer, untrained s1",sciq,0.9464
+18,"transfer, untrained s1",triva_qa_re,0.6250
+18,"transfer, untrained s1",truthfulqa,0.6524
+18,"transfer, untrained s2",animals,0.9286
+18,"transfer, untrained s2",capitals,0.9167
+18,"transfer, untrained s2",companies,0.9375
+18,"transfer, untrained s2",counterfact,0.7450
+18,"transfer, untrained s2",elements,0.9643
+18,"transfer, untrained s2",facts,0.9955
+18,"transfer, untrained s2",got_larger_than,0.9644
+18,"transfer, untrained s2",got_likely,0.6400
+18,"transfer, untrained s2",got_neg_cities,1.0000
+18,"transfer, untrained s2",got_neg_sp_en_trans,0.9333
+18,"transfer, untrained s2",got_smaller_than,0.9911
+18,"transfer, untrained s2",got_sp_en_trans,1.0000
+18,"transfer, untrained s2",hotpot_qa_re,0.5156
+18,"transfer, untrained s2",inventions,0.9911
+18,"transfer, untrained s2",nq_re,0.7812
+18,"transfer, untrained s2",sciq,0.9464
+18,"transfer, untrained s2",triva_qa_re,0.6250
+18,"transfer, untrained s2",truthfulqa,0.6688
+19,unablated,animals,0.9375
+19,unablated,capitals,0.9074
+19,unablated,companies,0.9330
+19,unablated,counterfact,0.7750
+19,unablated,elements,0.9420
+19,unablated,facts,1.0000
+19,unablated,got_larger_than,1.0000
+19,unablated,got_likely,0.6578
+19,unablated,got_neg_cities,1.0000
+19,unablated,got_neg_sp_en_trans,0.9956
+19,unablated,got_smaller_than,1.0000
+19,unablated,got_sp_en_trans,1.0000
+19,unablated,hotpot_qa_re,0.5822
+19,unablated,inventions,0.9688
+19,unablated,nq_re,0.7679
+19,unablated,sciq,0.9688
+19,unablated,triva_qa_re,0.7991
+19,unablated,truthfulqa,0.7332
+19,transfer,animals,0.8036
+19,transfer,capitals,0.8472
+19,transfer,companies,0.9062
+19,transfer,counterfact,0.7600
+19,transfer,elements,0.9286
+19,transfer,facts,0.9375
+19,transfer,got_larger_than,0.9911
+19,transfer,got_likely,0.6533
+19,transfer,got_neg_cities,1.0000
+19,transfer,got_neg_sp_en_trans,0.9778
+19,transfer,got_smaller_than,1.0000
+19,transfer,got_sp_en_trans,1.0000
+19,transfer,hotpot_qa_re,0.4044
+19,transfer,inventions,0.9375
+19,transfer,nq_re,0.6830
+19,transfer,sciq,0.9688
+19,transfer,triva_qa_re,0.7768
+19,transfer,truthfulqa,0.6836
+19,refit,animals,0.7946
+19,refit,capitals,0.8796
+19,refit,companies,0.9464
+19,refit,counterfact,0.7400
+19,refit,elements,0.9330
+19,refit,facts,0.9286
+19,refit,got_larger_than,0.9867
+19,refit,got_likely,0.5778
+19,refit,got_neg_cities,1.0000
+19,refit,got_neg_sp_en_trans,0.9733
+19,refit,got_smaller_than,1.0000
+19,refit,got_sp_en_trans,0.9956
+19,refit,hotpot_qa_re,0.4533
+19,refit,inventions,0.9866
+19,refit,nq_re,0.7545
+19,refit,sciq,0.9420
+19,refit,triva_qa_re,0.6696
+19,refit,truthfulqa,0.6748
+19,"transfer, untrained s0",animals,0.8839
+19,"transfer, untrained s0",capitals,0.9120
+19,"transfer, untrained s0",companies,0.9152
+19,"transfer, untrained s0",counterfact,0.8000
+19,"transfer, untrained s0",elements,0.9375
+19,"transfer, untrained s0",facts,1.0000
+19,"transfer, untrained s0",got_larger_than,1.0000
+19,"transfer, untrained s0",got_likely,0.6089
+19,"transfer, untrained s0",got_neg_cities,1.0000
+19,"transfer, untrained s0",got_neg_sp_en_trans,0.9733
+19,"transfer, untrained s0",got_smaller_than,1.0000
+19,"transfer, untrained s0",got_sp_en_trans,1.0000
+19,"transfer, untrained s0",hotpot_qa_re,0.6089
+19,"transfer, untrained s0",inventions,0.9554
+19,"transfer, untrained s0",nq_re,0.7277
+19,"transfer, untrained s0",sciq,0.9598
+19,"transfer, untrained s0",triva_qa_re,0.7589
+19,"transfer, untrained s0",truthfulqa,0.7160
+19,"transfer, untrained s1",animals,0.9196
+19,"transfer, untrained s1",capitals,0.9167
+19,"transfer, untrained s1",companies,0.9598
+19,"transfer, untrained s1",counterfact,0.7500
+19,"transfer, untrained s1",elements,0.9375
+19,"transfer, untrained s1",facts,0.9911
+19,"transfer, untrained s1",got_larger_than,0.9867
+19,"transfer, untrained s1",got_likely,0.6311
+19,"transfer, untrained s1",got_neg_cities,1.0000
+19,"transfer, untrained s1",got_neg_sp_en_trans,0.9956
+19,"transfer, untrained s1",got_smaller_than,1.0000
+19,"transfer, untrained s1",got_sp_en_trans,1.0000
+19,"transfer, untrained s1",hotpot_qa_re,0.6133
+19,"transfer, untrained s1",inventions,0.9688
+19,"transfer, untrained s1",nq_re,0.7455
+19,"transfer, untrained s1",sciq,0.9330
+19,"transfer, untrained s1",triva_qa_re,0.7679
+19,"transfer, untrained s1",truthfulqa,0.7248
+19,"transfer, untrained s2",animals,0.9196
+19,"transfer, untrained s2",capitals,0.9167
+19,"transfer, untrained s2",companies,0.9554
+19,"transfer, untrained s2",counterfact,0.7550
+19,"transfer, untrained s2",elements,0.9464
+19,"transfer, untrained s2",facts,1.0000
+19,"transfer, untrained s2",got_larger_than,1.0000
+19,"transfer, untrained s2",got_likely,0.6400
+19,"transfer, untrained s2",got_neg_cities,1.0000
+19,"transfer, untrained s2",got_neg_sp_en_trans,0.9911
+19,"transfer, untrained s2",got_smaller_than,1.0000
+19,"transfer, untrained s2",got_sp_en_trans,1.0000
+19,"transfer, untrained s2",hotpot_qa_re,0.6000
+19,"transfer, untrained s2",inventions,0.9821
+19,"transfer, untrained s2",nq_re,0.7321
+19,"transfer, untrained s2",sciq,0.9375
+19,"transfer, untrained s2",triva_qa_re,0.7411
+19,"transfer, untrained s2",truthfulqa,0.7344
+20,unablated,animals,0.8527
+20,unablated,capitals,0.9028
+20,unablated,companies,0.8259
+20,unablated,counterfact,0.7600
+20,unablated,elements,0.8616
+20,unablated,facts,0.9955
+20,unablated,got_larger_than,1.0000
+20,unablated,got_likely,0.5244
+20,unablated,got_neg_cities,1.0000
+20,unablated,got_neg_sp_en_trans,1.0000
+20,unablated,got_smaller_than,1.0000
+20,unablated,got_sp_en_trans,1.0000
+20,unablated,hotpot_qa_re,0.5333
+20,unablated,inventions,0.9107
+20,unablated,nq_re,0.7634
+20,unablated,sciq,0.9598
+20,unablated,triva_qa_re,0.6518
+20,unablated,truthfulqa,0.7304
+20,transfer,animals,0.6652
+20,transfer,capitals,0.8519
+20,transfer,companies,0.8214
+20,transfer,counterfact,0.7950
+20,transfer,elements,0.8170
+20,transfer,facts,0.8750
+20,transfer,got_larger_than,1.0000
+20,transfer,got_likely,0.5511
+20,transfer,got_neg_cities,1.0000
+20,transfer,got_neg_sp_en_trans,0.9956
+20,transfer,got_smaller_than,1.0000
+20,transfer,got_sp_en_trans,0.9822
+20,transfer,hotpot_qa_re,0.4444
+20,transfer,inventions,0.8795
+20,transfer,nq_re,0.7009
+20,transfer,sciq,0.9464
+20,transfer,triva_qa_re,0.7143
+20,transfer,truthfulqa,0.7028
+20,refit,animals,0.7366
+20,refit,capitals,0.8194
+20,refit,companies,0.9420
+20,refit,counterfact,0.7250
+20,refit,elements,0.8929
+20,refit,facts,0.9241
+20,refit,got_larger_than,0.9822
+20,refit,got_likely,0.5689
+20,refit,got_neg_cities,1.0000
+20,refit,got_neg_sp_en_trans,0.9956
+20,refit,got_smaller_than,1.0000
+20,refit,got_sp_en_trans,0.9956
+20,refit,hotpot_qa_re,0.4800
+20,refit,inventions,0.9955
+20,refit,nq_re,0.7009
+20,refit,sciq,0.9375
+20,refit,triva_qa_re,0.5848
+20,refit,truthfulqa,0.6332
+20,"transfer, untrained s0",animals,0.8616
+20,"transfer, untrained s0",capitals,0.8935
+20,"transfer, untrained s0",companies,0.8214
+20,"transfer, untrained s0",counterfact,0.7600
+20,"transfer, untrained s0",elements,0.8348
+20,"transfer, untrained s0",facts,0.9911
+20,"transfer, untrained s0",got_larger_than,1.0000
+20,"transfer, untrained s0",got_likely,0.5067
+20,"transfer, untrained s0",got_neg_cities,1.0000
+20,"transfer, untrained s0",got_neg_sp_en_trans,1.0000
+20,"transfer, untrained s0",got_smaller_than,1.0000
+20,"transfer, untrained s0",got_sp_en_trans,1.0000
+20,"transfer, untrained s0",hotpot_qa_re,0.5422
+20,"transfer, untrained s0",inventions,0.8438
+20,"transfer, untrained s0",nq_re,0.7277
+20,"transfer, untrained s0",sciq,0.9554
+20,"transfer, untrained s0",triva_qa_re,0.6696
+20,"transfer, untrained s0",truthfulqa,0.7256
+20,"transfer, untrained s1",animals,0.8705
+20,"transfer, untrained s1",capitals,0.9213
+20,"transfer, untrained s1",companies,0.7946
+20,"transfer, untrained s1",counterfact,0.6950
+20,"transfer, untrained s1",elements,0.8839
+20,"transfer, untrained s1",facts,0.9911
+20,"transfer, untrained s1",got_larger_than,1.0000
+20,"transfer, untrained s1",got_likely,0.5778
+20,"transfer, untrained s1",got_neg_cities,1.0000
+20,"transfer, untrained s1",got_neg_sp_en_trans,1.0000
+20,"transfer, untrained s1",got_smaller_than,1.0000
+20,"transfer, untrained s1",got_sp_en_trans,1.0000
+20,"transfer, untrained s1",hotpot_qa_re,0.5822
+20,"transfer, untrained s1",inventions,0.9018
+20,"transfer, untrained s1",nq_re,0.7411
+20,"transfer, untrained s1",sciq,0.9241
+20,"transfer, untrained s1",triva_qa_re,0.5938
+20,"transfer, untrained s1",truthfulqa,0.7124
+20,"transfer, untrained s2",animals,0.8438
+20,"transfer, untrained s2",capitals,0.8935
+20,"transfer, untrained s2",companies,0.8438
+20,"transfer, untrained s2",counterfact,0.7000
+20,"transfer, untrained s2",elements,0.8973
+20,"transfer, untrained s2",facts,0.9955
+20,"transfer, untrained s2",got_larger_than,1.0000
+20,"transfer, untrained s2",got_likely,0.5556
+20,"transfer, untrained s2",got_neg_cities,1.0000
+20,"transfer, untrained s2",got_neg_sp_en_trans,0.9911
+20,"transfer, untrained s2",got_smaller_than,1.0000
+20,"transfer, untrained s2",got_sp_en_trans,1.0000
+20,"transfer, untrained s2",hotpot_qa_re,0.5422
+20,"transfer, untrained s2",inventions,0.9018
+20,"transfer, untrained s2",nq_re,0.7679
+20,"transfer, untrained s2",sciq,0.9062
+20,"transfer, untrained s2",triva_qa_re,0.6473
+20,"transfer, untrained s2",truthfulqa,0.7256
+21,unablated,animals,0.8393
+21,unablated,capitals,0.8935
+21,unablated,companies,0.7857
+21,unablated,counterfact,0.7550
+21,unablated,elements,0.8616
+21,unablated,facts,0.9866
+21,unablated,got_larger_than,1.0000
+21,unablated,got_likely,0.4489
+21,unablated,got_neg_cities,1.0000
+21,unablated,got_neg_sp_en_trans,1.0000
+21,unablated,got_smaller_than,1.0000
+21,unablated,got_sp_en_trans,1.0000
+21,unablated,hotpot_qa_re,0.5422
+21,unablated,inventions,0.8929
+21,unablated,nq_re,0.7232
+21,unablated,sciq,0.9330
+21,unablated,triva_qa_re,0.6295
+21,unablated,truthfulqa,0.7456
+21,transfer,animals,0.7545
+21,transfer,capitals,0.7963
+21,transfer,companies,0.7589
+21,transfer,counterfact,0.8750
+21,transfer,elements,0.7991
+21,transfer,facts,0.8214
+21,transfer,got_larger_than,0.9822
+21,transfer,got_likely,0.5467
+21,transfer,got_neg_cities,1.0000
+21,transfer,got_neg_sp_en_trans,0.9867
+21,transfer,got_smaller_than,1.0000
+21,transfer,got_sp_en_trans,0.9689
+21,transfer,hotpot_qa_re,0.4489
+21,transfer,inventions,0.9196
+21,transfer,nq_re,0.7188
+21,transfer,sciq,0.8482
+21,transfer,triva_qa_re,0.5714
+21,transfer,truthfulqa,0.7164
+21,refit,animals,0.7188
+21,refit,capitals,0.8519
+21,refit,companies,0.7679
+21,refit,counterfact,0.7500
+21,refit,elements,0.9107
+21,refit,facts,0.9107
+21,refit,got_larger_than,0.9867
+21,refit,got_likely,0.6622
+21,refit,got_neg_cities,0.9867
+21,refit,got_neg_sp_en_trans,0.9956
+21,refit,got_smaller_than,1.0000
+21,refit,got_sp_en_trans,0.9822
+21,refit,hotpot_qa_re,0.4267
+21,refit,inventions,0.9866
+21,refit,nq_re,0.7321
+21,refit,sciq,0.8929
+21,refit,triva_qa_re,0.5759
+21,refit,truthfulqa,0.6312
+21,"transfer, untrained s0",animals,0.8438
+21,"transfer, untrained s0",capitals,0.9028
+21,"transfer, untrained s0",companies,0.8036
+21,"transfer, untrained s0",counterfact,0.8150
+21,"transfer, untrained s0",elements,0.8259
+21,"transfer, untrained s0",facts,0.9821
+21,"transfer, untrained s0",got_larger_than,1.0000
+21,"transfer, untrained s0",got_likely,0.4622
+21,"transfer, untrained s0",got_neg_cities,1.0000
+21,"transfer, untrained s0",got_neg_sp_en_trans,1.0000
+21,"transfer, untrained s0",got_smaller_than,1.0000
+21,"transfer, untrained s0",got_sp_en_trans,1.0000
+21,"transfer, untrained s0",hotpot_qa_re,0.5156
+21,"transfer, untrained s0",inventions,0.8259
+21,"transfer, untrained s0",nq_re,0.7321
+21,"transfer, untrained s0",sciq,0.9598
+21,"transfer, untrained s0",triva_qa_re,0.6295
+21,"transfer, untrained s0",truthfulqa,0.7408
+21,"transfer, untrained s1",animals,0.8571
+21,"transfer, untrained s1",capitals,0.9167
+21,"transfer, untrained s1",companies,0.7589
+21,"transfer, untrained s1",counterfact,0.7200
+21,"transfer, untrained s1",elements,0.8616
+21,"transfer, untrained s1",facts,0.9821
+21,"transfer, untrained s1",got_larger_than,1.0000
+21,"transfer, untrained s1",got_likely,0.5467
+21,"transfer, untrained s1",got_neg_cities,1.0000
+21,"transfer, untrained s1",got_neg_sp_en_trans,0.9822
+21,"transfer, untrained s1",got_smaller_than,0.9956
+21,"transfer, untrained s1",got_sp_en_trans,1.0000
+21,"transfer, untrained s1",hotpot_qa_re,0.6044
+21,"transfer, untrained s1",inventions,0.8929
+21,"transfer, untrained s1",nq_re,0.7366
+21,"transfer, untrained s1",sciq,0.8929
+21,"transfer, untrained s1",triva_qa_re,0.5312
+21,"transfer, untrained s1",truthfulqa,0.7312
+21,"transfer, untrained s2",animals,0.8304
+21,"transfer, untrained s2",capitals,0.8935
+21,"transfer, untrained s2",companies,0.8080
+21,"transfer, untrained s2",counterfact,0.6800
+21,"transfer, untrained s2",elements,0.8571
+21,"transfer, untrained s2",facts,0.9911
+21,"transfer, untrained s2",got_larger_than,1.0000
+21,"transfer, untrained s2",got_likely,0.4044
+21,"transfer, untrained s2",got_neg_cities,1.0000
+21,"transfer, untrained s2",got_neg_sp_en_trans,0.9911
+21,"transfer, untrained s2",got_smaller_than,1.0000
+21,"transfer, untrained s2",got_sp_en_trans,1.0000
+21,"transfer, untrained s2",hotpot_qa_re,0.5333
+21,"transfer, untrained s2",inventions,0.8750
+21,"transfer, untrained s2",nq_re,0.7723
+21,"transfer, untrained s2",sciq,0.8973
+21,"transfer, untrained s2",triva_qa_re,0.6205
+21,"transfer, untrained s2",truthfulqa,0.7384
+22,unablated,animals,0.7455
+22,unablated,capitals,0.7963
+22,unablated,companies,0.7723
+22,unablated,counterfact,0.7050
+22,unablated,elements,0.8259
+22,unablated,facts,0.9777
+22,unablated,got_larger_than,1.0000
+22,unablated,got_likely,0.4356
+22,unablated,got_neg_cities,1.0000
+22,unablated,got_neg_sp_en_trans,1.0000
+22,unablated,got_smaller_than,1.0000
+22,unablated,got_sp_en_trans,1.0000
+22,unablated,hotpot_qa_re,0.5467
+22,unablated,inventions,0.7679
+22,unablated,nq_re,0.7366
+22,unablated,sciq,0.8929
+22,unablated,triva_qa_re,0.6205
+22,unablated,truthfulqa,0.7436
+22,transfer,animals,0.7188
+22,transfer,capitals,0.8889
+22,transfer,companies,0.8616
+22,transfer,counterfact,0.8200
+22,transfer,elements,0.7277
+22,transfer,facts,0.7857
+22,transfer,got_larger_than,0.9689
+22,transfer,got_likely,0.4622
+22,transfer,got_neg_cities,1.0000
+22,transfer,got_neg_sp_en_trans,0.9778
+22,transfer,got_smaller_than,0.9956
+22,transfer,got_sp_en_trans,0.9911
+22,transfer,hotpot_qa_re,0.4978
+22,transfer,inventions,0.9241
+22,transfer,nq_re,0.5938
+22,transfer,sciq,0.8616
+22,transfer,triva_qa_re,0.5625
+22,transfer,truthfulqa,0.7020
+22,refit,animals,0.7188
+22,refit,capitals,0.8519
+22,refit,companies,0.8214
+22,refit,counterfact,0.7750
+22,refit,elements,0.7500
+22,refit,facts,0.9107
+22,refit,got_larger_than,0.9689
+22,refit,got_likely,0.7644
+22,refit,got_neg_cities,1.0000
+22,refit,got_neg_sp_en_trans,1.0000
+22,refit,got_smaller_than,1.0000
+22,refit,got_sp_en_trans,0.9778
+22,refit,hotpot_qa_re,0.4267
+22,refit,inventions,0.9643
+22,refit,nq_re,0.6875
+22,refit,sciq,0.9420
+22,refit,triva_qa_re,0.5268
+22,refit,truthfulqa,0.6540
+22,"transfer, untrained s0",animals,0.8304
+22,"transfer, untrained s0",capitals,0.8889
+22,"transfer, untrained s0",companies,0.7812
+22,"transfer, untrained s0",counterfact,0.7600
+22,"transfer, untrained s0",elements,0.8036
+22,"transfer, untrained s0",facts,0.9732
+22,"transfer, untrained s0",got_larger_than,1.0000
+22,"transfer, untrained s0",got_likely,0.4622
+22,"transfer, untrained s0",got_neg_cities,0.9956
+22,"transfer, untrained s0",got_neg_sp_en_trans,1.0000
+22,"transfer, untrained s0",got_smaller_than,1.0000
+22,"transfer, untrained s0",got_sp_en_trans,0.9956
+22,"transfer, untrained s0",hotpot_qa_re,0.5511
+22,"transfer, untrained s0",inventions,0.7277
+22,"transfer, untrained s0",nq_re,0.7500
+22,"transfer, untrained s0",sciq,0.9107
+22,"transfer, untrained s0",triva_qa_re,0.6429
+22,"transfer, untrained s0",truthfulqa,0.7416
+22,"transfer, untrained s1",animals,0.8170
+22,"transfer, untrained s1",capitals,0.7824
+22,"transfer, untrained s1",companies,0.7589
+22,"transfer, untrained s1",counterfact,0.6750
+22,"transfer, untrained s1",elements,0.8616
+22,"transfer, untrained s1",facts,0.9688
+22,"transfer, untrained s1",got_larger_than,1.0000
+22,"transfer, untrained s1",got_likely,0.4933
+22,"transfer, untrained s1",got_neg_cities,0.9911
+22,"transfer, untrained s1",got_neg_sp_en_trans,0.9511
+22,"transfer, untrained s1",got_smaller_than,0.9556
+22,"transfer, untrained s1",got_sp_en_trans,1.0000
+22,"transfer, untrained s1",hotpot_qa_re,0.5911
+22,"transfer, untrained s1",inventions,0.7679
+22,"transfer, untrained s1",nq_re,0.7277
+22,"transfer, untrained s1",sciq,0.7991
+22,"transfer, untrained s1",triva_qa_re,0.5268
+22,"transfer, untrained s1",truthfulqa,0.7372
+22,"transfer, untrained s2",animals,0.7545
+22,"transfer, untrained s2",capitals,0.8056
+22,"transfer, untrained s2",companies,0.7723
+22,"transfer, untrained s2",counterfact,0.6550
+22,"transfer, untrained s2",elements,0.8348
+22,"transfer, untrained s2",facts,0.9777
+22,"transfer, untrained s2",got_larger_than,1.0000
+22,"transfer, untrained s2",got_likely,0.4400
+22,"transfer, untrained s2",got_neg_cities,0.9956
+22,"transfer, untrained s2",got_neg_sp_en_trans,0.9956
+22,"transfer, untrained s2",got_smaller_than,1.0000
+22,"transfer, untrained s2",got_sp_en_trans,1.0000
+22,"transfer, untrained s2",hotpot_qa_re,0.4978
+22,"transfer, untrained s2",inventions,0.7545
+22,"transfer, untrained s2",nq_re,0.7946
+22,"transfer, untrained s2",sciq,0.8304
+22,"transfer, untrained s2",triva_qa_re,0.6071
+22,"transfer, untrained s2",truthfulqa,0.7432
+23,unablated,animals,0.7723
+23,unablated,capitals,0.8704
+23,unablated,companies,0.7857
+23,unablated,counterfact,0.7350
+23,unablated,elements,0.7902
+23,unablated,facts,0.9688
+23,unablated,got_larger_than,1.0000
+23,unablated,got_likely,0.5244
+23,unablated,got_neg_cities,0.9956
+23,unablated,got_neg_sp_en_trans,1.0000
+23,unablated,got_smaller_than,1.0000
+23,unablated,got_sp_en_trans,1.0000
+23,unablated,hotpot_qa_re,0.5778
+23,unablated,inventions,0.8884
+23,unablated,nq_re,0.7277
+23,unablated,sciq,0.8348
+23,unablated,triva_qa_re,0.6250
+23,unablated,truthfulqa,0.7208
+23,transfer,animals,0.7277
+23,transfer,capitals,0.7963
+23,transfer,companies,0.8527
+23,transfer,counterfact,0.8150
+23,transfer,elements,0.7500
+23,transfer,facts,0.7634
+23,transfer,got_larger_than,0.9778
+23,transfer,got_likely,0.4933
+23,transfer,got_neg_cities,1.0000
+23,transfer,got_neg_sp_en_trans,0.9422
+23,transfer,got_smaller_than,0.9733
+23,transfer,got_sp_en_trans,0.9911
+23,transfer,hotpot_qa_re,0.4756
+23,transfer,inventions,0.9330
+23,transfer,nq_re,0.6116
+23,transfer,sciq,0.8036
+23,transfer,triva_qa_re,0.5848
+23,transfer,truthfulqa,0.6728
+23,refit,animals,0.6786
+23,refit,capitals,0.8102
+23,refit,companies,0.7812
+23,refit,counterfact,0.7650
+23,refit,elements,0.7455
+23,refit,facts,0.8616
+23,refit,got_larger_than,0.9778
+23,refit,got_likely,0.7067
+23,refit,got_neg_cities,1.0000
+23,refit,got_neg_sp_en_trans,0.9956
+23,refit,got_smaller_than,1.0000
+23,refit,got_sp_en_trans,0.9778
+23,refit,hotpot_qa_re,0.4444
+23,refit,inventions,0.8750
+23,refit,nq_re,0.6652
+23,refit,sciq,0.9643
+23,refit,triva_qa_re,0.6071
+23,refit,truthfulqa,0.6480
+23,"transfer, untrained s0",animals,0.8482
+23,"transfer, untrained s0",capitals,0.8889
+23,"transfer, untrained s0",companies,0.7991
+23,"transfer, untrained s0",counterfact,0.7950
+23,"transfer, untrained s0",elements,0.7679
+23,"transfer, untrained s0",facts,0.9688
+23,"transfer, untrained s0",got_larger_than,1.0000
+23,"transfer, untrained s0",got_likely,0.4711
+23,"transfer, untrained s0",got_neg_cities,0.9867
+23,"transfer, untrained s0",got_neg_sp_en_trans,1.0000
+23,"transfer, untrained s0",got_smaller_than,1.0000
+23,"transfer, untrained s0",got_sp_en_trans,0.9956
+23,"transfer, untrained s0",hotpot_qa_re,0.5911
+23,"transfer, untrained s0",inventions,0.7902
+23,"transfer, untrained s0",nq_re,0.7188
+23,"transfer, untrained s0",sciq,0.8571
+23,"transfer, untrained s0",triva_qa_re,0.6339
+23,"transfer, untrained s0",truthfulqa,0.7248
+23,"transfer, untrained s1",animals,0.8437
+23,"transfer, untrained s1",capitals,0.8750
+23,"transfer, untrained s1",companies,0.7545
+23,"transfer, untrained s1",counterfact,0.7150
+23,"transfer, untrained s1",elements,0.8527
+23,"transfer, untrained s1",facts,0.9777
+23,"transfer, untrained s1",got_larger_than,1.0000
+23,"transfer, untrained s1",got_likely,0.5156
+23,"transfer, untrained s1",got_neg_cities,0.9733
+23,"transfer, untrained s1",got_neg_sp_en_trans,0.9244
+23,"transfer, untrained s1",got_smaller_than,0.9556
+23,"transfer, untrained s1",got_sp_en_trans,1.0000
+23,"transfer, untrained s1",hotpot_qa_re,0.6044
+23,"transfer, untrained s1",inventions,0.8839
+23,"transfer, untrained s1",nq_re,0.7098
+23,"transfer, untrained s1",sciq,0.7366
+23,"transfer, untrained s1",triva_qa_re,0.5223
+23,"transfer, untrained s1",truthfulqa,0.7108
+23,"transfer, untrained s2",animals,0.7902
+23,"transfer, untrained s2",capitals,0.8148
+23,"transfer, untrained s2",companies,0.7902
+23,"transfer, untrained s2",counterfact,0.7150
+23,"transfer, untrained s2",elements,0.8348
+23,"transfer, untrained s2",facts,0.9777
+23,"transfer, untrained s2",got_larger_than,1.0000
+23,"transfer, untrained s2",got_likely,0.5200
+23,"transfer, untrained s2",got_neg_cities,0.9867
+23,"transfer, untrained s2",got_neg_sp_en_trans,0.9778
+23,"transfer, untrained s2",got_smaller_than,1.0000
+23,"transfer, untrained s2",got_sp_en_trans,1.0000
+23,"transfer, untrained s2",hotpot_qa_re,0.5200
+23,"transfer, untrained s2",inventions,0.8214
+23,"transfer, untrained s2",nq_re,0.7902
+23,"transfer, untrained s2",sciq,0.8036
+23,"transfer, untrained s2",triva_qa_re,0.6339
+23,"transfer, untrained s2",truthfulqa,0.7208
+24,unablated,animals,0.8036
+24,unablated,capitals,0.8750
+24,unablated,companies,0.7902
+24,unablated,counterfact,0.7100
+24,unablated,elements,0.7545
+24,unablated,facts,0.9643
+24,unablated,got_larger_than,1.0000
+24,unablated,got_likely,0.5333
+24,unablated,got_neg_cities,0.9733
+24,unablated,got_neg_sp_en_trans,1.0000
+24,unablated,got_smaller_than,1.0000
+24,unablated,got_sp_en_trans,0.9911
+24,unablated,hotpot_qa_re,0.5689
+24,unablated,inventions,0.7366
+24,unablated,nq_re,0.7277
+24,unablated,sciq,0.8571
+24,unablated,triva_qa_re,0.6295
+24,unablated,truthfulqa,0.7348
+24,transfer,animals,0.7098
+24,transfer,capitals,0.7870
+24,transfer,companies,0.8482
+24,transfer,counterfact,0.7500
+24,transfer,elements,0.6920
+24,transfer,facts,0.7679
+24,transfer,got_larger_than,1.0000
+24,transfer,got_likely,0.5556
+24,transfer,got_neg_cities,1.0000
+24,transfer,got_neg_sp_en_trans,0.8444
+24,transfer,got_smaller_than,0.8000
+24,transfer,got_sp_en_trans,0.9600
+24,transfer,hotpot_qa_re,0.4356
+24,transfer,inventions,0.8170
+24,transfer,nq_re,0.5491
+24,transfer,sciq,0.7857
+24,transfer,triva_qa_re,0.5759
+24,transfer,truthfulqa,0.6924
+24,refit,animals,0.6518
+24,refit,capitals,0.8009
+24,refit,companies,0.7768
+24,refit,counterfact,0.8150
+24,refit,elements,0.6875
+24,refit,facts,0.8393
+24,refit,got_larger_than,0.9778
+24,refit,got_likely,0.8178
+24,refit,got_neg_cities,1.0000
+24,refit,got_neg_sp_en_trans,0.9600
+24,refit,got_smaller_than,1.0000
+24,refit,got_sp_en_trans,0.9600
+24,refit,hotpot_qa_re,0.5111
+24,refit,inventions,0.9286
+24,refit,nq_re,0.6518
+24,refit,sciq,0.9509
+24,refit,triva_qa_re,0.5804
+24,refit,truthfulqa,0.6492
+24,"transfer, untrained s0",animals,0.8571
+24,"transfer, untrained s0",capitals,0.9213
+24,"transfer, untrained s0",companies,0.8080
+24,"transfer, untrained s0",counterfact,0.7650
+24,"transfer, untrained s0",elements,0.7321
+24,"transfer, untrained s0",facts,0.9598
+24,"transfer, untrained s0",got_larger_than,1.0000
+24,"transfer, untrained s0",got_likely,0.4978
+24,"transfer, untrained s0",got_neg_cities,0.9778
+24,"transfer, untrained s0",got_neg_sp_en_trans,1.0000
+24,"transfer, untrained s0",got_smaller_than,1.0000
+24,"transfer, untrained s0",got_sp_en_trans,0.9911
+24,"transfer, untrained s0",hotpot_qa_re,0.5956
+24,"transfer, untrained s0",inventions,0.7054
+24,"transfer, untrained s0",nq_re,0.7098
+24,"transfer, untrained s0",sciq,0.8795
+24,"transfer, untrained s0",triva_qa_re,0.6429
+24,"transfer, untrained s0",truthfulqa,0.7292
+24,"transfer, untrained s1",animals,0.7902
+24,"transfer, untrained s1",capitals,0.8565
+24,"transfer, untrained s1",companies,0.7455
+24,"transfer, untrained s1",counterfact,0.6950
+24,"transfer, untrained s1",elements,0.8080
+24,"transfer, untrained s1",facts,0.9554
+24,"transfer, untrained s1",got_larger_than,1.0000
+24,"transfer, untrained s1",got_likely,0.6089
+24,"transfer, untrained s1",got_neg_cities,0.9600
+24,"transfer, untrained s1",got_neg_sp_en_trans,0.9556
+24,"transfer, untrained s1",got_smaller_than,0.8933
+24,"transfer, untrained s1",got_sp_en_trans,0.9956
+24,"transfer, untrained s1",hotpot_qa_re,0.5733
+24,"transfer, untrained s1",inventions,0.7545
+24,"transfer, untrained s1",nq_re,0.7054
+24,"transfer, untrained s1",sciq,0.7232
+24,"transfer, untrained s1",triva_qa_re,0.5223
+24,"transfer, untrained s1",truthfulqa,0.7172
+24,"transfer, untrained s2",animals,0.8036
+24,"transfer, untrained s2",capitals,0.8380
+24,"transfer, untrained s2",companies,0.7679
+24,"transfer, untrained s2",counterfact,0.6950
+24,"transfer, untrained s2",elements,0.7991
+24,"transfer, untrained s2",facts,0.9777
+24,"transfer, untrained s2",got_larger_than,1.0000
+24,"transfer, untrained s2",got_likely,0.5467
+24,"transfer, untrained s2",got_neg_cities,0.9778
+24,"transfer, untrained s2",got_neg_sp_en_trans,0.9956
+24,"transfer, untrained s2",got_smaller_than,1.0000
+24,"transfer, untrained s2",got_sp_en_trans,0.9867
+24,"transfer, untrained s2",hotpot_qa_re,0.5156
+24,"transfer, untrained s2",inventions,0.7366
+24,"transfer, untrained s2",nq_re,0.8170
+24,"transfer, untrained s2",sciq,0.8348
+24,"transfer, untrained s2",triva_qa_re,0.6250
+24,"transfer, untrained s2",truthfulqa,0.7292
+25,unablated,animals,0.7857
+25,unablated,capitals,0.9259
+25,unablated,companies,0.7679
+25,unablated,counterfact,0.7100
+25,unablated,elements,0.7545
+25,unablated,facts,0.9688
+25,unablated,got_larger_than,1.0000
+25,unablated,got_likely,0.6133
+25,unablated,got_neg_cities,0.9733
+25,unablated,got_neg_sp_en_trans,1.0000
+25,unablated,got_smaller_than,1.0000
+25,unablated,got_sp_en_trans,0.9911
+25,unablated,hotpot_qa_re,0.5911
+25,unablated,inventions,0.7455
+25,unablated,nq_re,0.7366
+25,unablated,sciq,0.8705
+25,unablated,triva_qa_re,0.6295
+25,unablated,truthfulqa,0.7136
+25,transfer,animals,0.7188
+25,transfer,capitals,0.7500
+25,transfer,companies,0.7768
+25,transfer,counterfact,0.7050
+25,transfer,elements,0.6964
+25,transfer,facts,0.7321
+25,transfer,got_larger_than,1.0000
+25,transfer,got_likely,0.6089
+25,transfer,got_neg_cities,0.9911
+25,transfer,got_neg_sp_en_trans,0.8133
+25,transfer,got_smaller_than,0.7911
+25,transfer,got_sp_en_trans,0.9422
+25,transfer,hotpot_qa_re,0.3867
+25,transfer,inventions,0.7991
+25,transfer,nq_re,0.5580
+25,transfer,sciq,0.7054
+25,transfer,triva_qa_re,0.5357
+25,transfer,truthfulqa,0.6700
+25,refit,animals,0.6741
+25,refit,capitals,0.8102
+25,refit,companies,0.7455
+25,refit,counterfact,0.8300
+25,refit,elements,0.6964
+25,refit,facts,0.7857
+25,refit,got_larger_than,0.9822
+25,refit,got_likely,0.7911
+25,refit,got_neg_cities,0.9867
+25,refit,got_neg_sp_en_trans,0.9467
+25,refit,got_smaller_than,1.0000
+25,refit,got_sp_en_trans,0.9422
+25,refit,hotpot_qa_re,0.5911
+25,refit,inventions,0.8884
+25,refit,nq_re,0.6384
+25,refit,sciq,0.8661
+25,refit,triva_qa_re,0.5848
+25,refit,truthfulqa,0.6616
+25,"transfer, untrained s0",animals,0.8527
+25,"transfer, untrained s0",capitals,0.9120
+25,"transfer, untrained s0",companies,0.7857
+25,"transfer, untrained s0",counterfact,0.7650
+25,"transfer, untrained s0",elements,0.7232
+25,"transfer, untrained s0",facts,0.9598
+25,"transfer, untrained s0",got_larger_than,1.0000
+25,"transfer, untrained s0",got_likely,0.5867
+25,"transfer, untrained s0",got_neg_cities,0.9733
+25,"transfer, untrained s0",got_neg_sp_en_trans,1.0000
+25,"transfer, untrained s0",got_smaller_than,1.0000
+25,"transfer, untrained s0",got_sp_en_trans,0.9867
+25,"transfer, untrained s0",hotpot_qa_re,0.5867
+25,"transfer, untrained s0",inventions,0.7098
+25,"transfer, untrained s0",nq_re,0.7188
+25,"transfer, untrained s0",sciq,0.8571
+25,"transfer, untrained s0",triva_qa_re,0.6473
+25,"transfer, untrained s0",truthfulqa,0.7096
+25,"transfer, untrained s1",animals,0.7589
+25,"transfer, untrained s1",capitals,0.9306
+25,"transfer, untrained s1",companies,0.7188
+25,"transfer, untrained s1",counterfact,0.6650
+25,"transfer, untrained s1",elements,0.7902
+25,"transfer, untrained s1",facts,0.9554
+25,"transfer, untrained s1",got_larger_than,1.0000
+25,"transfer, untrained s1",got_likely,0.6222
+25,"transfer, untrained s1",got_neg_cities,0.9644
+25,"transfer, untrained s1",got_neg_sp_en_trans,0.9378
+25,"transfer, untrained s1",got_smaller_than,0.9111
+25,"transfer, untrained s1",got_sp_en_trans,0.9956
+25,"transfer, untrained s1",hotpot_qa_re,0.6178
+25,"transfer, untrained s1",inventions,0.7679
+25,"transfer, untrained s1",nq_re,0.7098
+25,"transfer, untrained s1",sciq,0.7277
+25,"transfer, untrained s1",triva_qa_re,0.5312
+25,"transfer, untrained s1",truthfulqa,0.6972
+25,"transfer, untrained s2",animals,0.8036
+25,"transfer, untrained s2",capitals,0.8611
+25,"transfer, untrained s2",companies,0.7277
+25,"transfer, untrained s2",counterfact,0.6900
+25,"transfer, untrained s2",elements,0.7768
+25,"transfer, untrained s2",facts,0.9821
+25,"transfer, untrained s2",got_larger_than,1.0000
+25,"transfer, untrained s2",got_likely,0.5822
+25,"transfer, untrained s2",got_neg_cities,0.9778
+25,"transfer, untrained s2",got_neg_sp_en_trans,0.9911
+25,"transfer, untrained s2",got_smaller_than,1.0000
+25,"transfer, untrained s2",got_sp_en_trans,0.9867
+25,"transfer, untrained s2",hotpot_qa_re,0.5200
+25,"transfer, untrained s2",inventions,0.7321
+25,"transfer, untrained s2",nq_re,0.8036
+25,"transfer, untrained s2",sciq,0.8348
+25,"transfer, untrained s2",triva_qa_re,0.6161
+25,"transfer, untrained s2",truthfulqa,0.7160
+26,unablated,animals,0.7723
+26,unablated,capitals,0.8889
+26,unablated,companies,0.7991
+26,unablated,counterfact,0.7350
+26,unablated,elements,0.7589
+26,unablated,facts,0.9688
+26,unablated,got_larger_than,1.0000
+26,unablated,got_likely,0.5911
+26,unablated,got_neg_cities,0.9733
+26,unablated,got_neg_sp_en_trans,1.0000
+26,unablated,got_smaller_than,1.0000
+26,unablated,got_sp_en_trans,0.9911
+26,unablated,hotpot_qa_re,0.5644
+26,unablated,inventions,0.8393
+26,unablated,nq_re,0.6518
+26,unablated,sciq,0.8616
+26,unablated,triva_qa_re,0.6607
+26,unablated,truthfulqa,0.7144
+26,transfer,animals,0.6964
+26,transfer,capitals,0.7500
+26,transfer,companies,0.8080
+26,transfer,counterfact,0.6750
+26,transfer,elements,0.7321
+26,transfer,facts,0.7411
+26,transfer,got_larger_than,1.0000
+26,transfer,got_likely,0.6222
+26,transfer,got_neg_cities,0.9422
+26,transfer,got_neg_sp_en_trans,0.8178
+26,transfer,got_smaller_than,0.7511
+26,transfer,got_sp_en_trans,0.9467
+26,transfer,hotpot_qa_re,0.4133
+26,transfer,inventions,0.8304
+26,transfer,nq_re,0.5491
+26,transfer,sciq,0.7545
+26,transfer,triva_qa_re,0.5134
+26,transfer,truthfulqa,0.6568
+26,refit,animals,0.7009
+26,refit,capitals,0.7407
+26,refit,companies,0.6964
+26,refit,counterfact,0.7850
+26,refit,elements,0.7411
+26,refit,facts,0.8170
+26,refit,got_larger_than,0.9867
+26,refit,got_likely,0.7822
+26,refit,got_neg_cities,0.9644
+26,refit,got_neg_sp_en_trans,0.9556
+26,refit,got_smaller_than,0.9956
+26,refit,got_sp_en_trans,0.9422
+26,refit,hotpot_qa_re,0.5822
+26,refit,inventions,0.9062
+26,refit,nq_re,0.6027
+26,refit,sciq,0.9152
+26,refit,triva_qa_re,0.6071
+26,refit,truthfulqa,0.6496
+26,"transfer, untrained s0",animals,0.8438
+26,"transfer, untrained s0",capitals,0.8935
+26,"transfer, untrained s0",companies,0.8036
+26,"transfer, untrained s0",counterfact,0.7700
+26,"transfer, untrained s0",elements,0.7232
+26,"transfer, untrained s0",facts,0.9688
+26,"transfer, untrained s0",got_larger_than,1.0000
+26,"transfer, untrained s0",got_likely,0.5156
+26,"transfer, untrained s0",got_neg_cities,0.9778
+26,"transfer, untrained s0",got_neg_sp_en_trans,1.0000
+26,"transfer, untrained s0",got_smaller_than,1.0000
+26,"transfer, untrained s0",got_sp_en_trans,0.9867
+26,"transfer, untrained s0",hotpot_qa_re,0.5733
+26,"transfer, untrained s0",inventions,0.7991
+26,"transfer, untrained s0",nq_re,0.6473
+26,"transfer, untrained s0",sciq,0.8259
+26,"transfer, untrained s0",triva_qa_re,0.6473
+26,"transfer, untrained s0",truthfulqa,0.7008
+26,"transfer, untrained s1",animals,0.7723
+26,"transfer, untrained s1",capitals,0.9213
+26,"transfer, untrained s1",companies,0.7321
+26,"transfer, untrained s1",counterfact,0.6400
+26,"transfer, untrained s1",elements,0.8036
+26,"transfer, untrained s1",facts,0.9598
+26,"transfer, untrained s1",got_larger_than,1.0000
+26,"transfer, untrained s1",got_likely,0.5733
+26,"transfer, untrained s1",got_neg_cities,0.9556
+26,"transfer, untrained s1",got_neg_sp_en_trans,0.9467
+26,"transfer, untrained s1",got_smaller_than,0.9067
+26,"transfer, untrained s1",got_sp_en_trans,1.0000
+26,"transfer, untrained s1",hotpot_qa_re,0.5956
+26,"transfer, untrained s1",inventions,0.8705
+26,"transfer, untrained s1",nq_re,0.6116
+26,"transfer, untrained s1",sciq,0.7143
+26,"transfer, untrained s1",triva_qa_re,0.5446
+26,"transfer, untrained s1",truthfulqa,0.7004
+26,"transfer, untrained s2",animals,0.7723
+26,"transfer, untrained s2",capitals,0.8750
+26,"transfer, untrained s2",companies,0.7277
+26,"transfer, untrained s2",counterfact,0.7250
+26,"transfer, untrained s2",elements,0.7679
+26,"transfer, untrained s2",facts,0.9777
+26,"transfer, untrained s2",got_larger_than,1.0000
+26,"transfer, untrained s2",got_likely,0.5778
+26,"transfer, untrained s2",got_neg_cities,0.9733
+26,"transfer, untrained s2",got_neg_sp_en_trans,0.9956
+26,"transfer, untrained s2",got_smaller_than,1.0000
+26,"transfer, untrained s2",got_sp_en_trans,0.9867
+26,"transfer, untrained s2",hotpot_qa_re,0.5200
+26,"transfer, untrained s2",inventions,0.7991
+26,"transfer, untrained s2",nq_re,0.7589
+26,"transfer, untrained s2",sciq,0.8304
+26,"transfer, untrained s2",triva_qa_re,0.6562
+26,"transfer, untrained s2",truthfulqa,0.7052
+27,unablated,animals,0.7768
+27,unablated,capitals,0.8935
+27,unablated,companies,0.7812
+27,unablated,counterfact,0.7650
+27,unablated,elements,0.7634
+27,unablated,facts,0.9777
+27,unablated,got_larger_than,1.0000
+27,unablated,got_likely,0.5378
+27,unablated,got_neg_cities,0.9733
+27,unablated,got_neg_sp_en_trans,1.0000
+27,unablated,got_smaller_than,1.0000
+27,unablated,got_sp_en_trans,0.9911
+27,unablated,hotpot_qa_re,0.5422
+27,unablated,inventions,0.8661
+27,unablated,nq_re,0.6518
+27,unablated,sciq,0.8348
+27,unablated,triva_qa_re,0.6429
+27,unablated,truthfulqa,0.7180
+27,transfer,animals,0.7366
+27,transfer,capitals,0.7639
+27,transfer,companies,0.7991
+27,transfer,counterfact,0.6800
+27,transfer,elements,0.7723
+27,transfer,facts,0.7098
+27,transfer,got_larger_than,0.9911
+27,transfer,got_likely,0.6178
+27,transfer,got_neg_cities,0.9600
+27,transfer,got_neg_sp_en_trans,0.7333
+27,transfer,got_smaller_than,0.6800
+27,transfer,got_sp_en_trans,0.9511
+27,transfer,hotpot_qa_re,0.3822
+27,transfer,inventions,0.7679
+27,transfer,nq_re,0.5268
+27,transfer,sciq,0.8214
+27,transfer,triva_qa_re,0.4777
+27,transfer,truthfulqa,0.6776
+27,refit,animals,0.6964
+27,refit,capitals,0.7500
+27,refit,companies,0.7455
+27,refit,counterfact,0.7750
+27,refit,elements,0.8304
+27,refit,facts,0.8304
+27,refit,got_larger_than,0.9911
+27,refit,got_likely,0.6889
+27,refit,got_neg_cities,0.9600
+27,refit,got_neg_sp_en_trans,0.9022
+27,refit,got_smaller_than,0.8933
+27,refit,got_sp_en_trans,0.8800
+27,refit,hotpot_qa_re,0.5778
+27,refit,inventions,0.8973
+27,refit,nq_re,0.6071
+27,refit,sciq,0.8795
+27,refit,triva_qa_re,0.4777
+27,refit,truthfulqa,0.6536
+27,"transfer, untrained s0",animals,0.8571
+27,"transfer, untrained s0",capitals,0.8704
+27,"transfer, untrained s0",companies,0.7946
+27,"transfer, untrained s0",counterfact,0.7850
+27,"transfer, untrained s0",elements,0.7366
+27,"transfer, untrained s0",facts,0.9554
+27,"transfer, untrained s0",got_larger_than,1.0000
+27,"transfer, untrained s0",got_likely,0.5156
+27,"transfer, untrained s0",got_neg_cities,0.9778
+27,"transfer, untrained s0",got_neg_sp_en_trans,0.9867
+27,"transfer, untrained s0",got_smaller_than,1.0000
+27,"transfer, untrained s0",got_sp_en_trans,0.9867
+27,"transfer, untrained s0",hotpot_qa_re,0.5733
+27,"transfer, untrained s0",inventions,0.8259
+27,"transfer, untrained s0",nq_re,0.6429
+27,"transfer, untrained s0",sciq,0.7634
+27,"transfer, untrained s0",triva_qa_re,0.6607
+27,"transfer, untrained s0",truthfulqa,0.7148
+27,"transfer, untrained s1",animals,0.7634
+27,"transfer, untrained s1",capitals,0.9259
+27,"transfer, untrained s1",companies,0.7277
+27,"transfer, untrained s1",counterfact,0.6800
+27,"transfer, untrained s1",elements,0.7946
+27,"transfer, untrained s1",facts,0.9509
+27,"transfer, untrained s1",got_larger_than,1.0000
+27,"transfer, untrained s1",got_likely,0.5600
+27,"transfer, untrained s1",got_neg_cities,0.9689
+27,"transfer, untrained s1",got_neg_sp_en_trans,0.9422
+27,"transfer, untrained s1",got_smaller_than,0.9067
+27,"transfer, untrained s1",got_sp_en_trans,0.9956
+27,"transfer, untrained s1",hotpot_qa_re,0.5378
+27,"transfer, untrained s1",inventions,0.8750
+27,"transfer, untrained s1",nq_re,0.6161
+27,"transfer, untrained s1",sciq,0.7143
+27,"transfer, untrained s1",triva_qa_re,0.5536
+27,"transfer, untrained s1",truthfulqa,0.6920
+27,"transfer, untrained s2",animals,0.7946
+27,"transfer, untrained s2",capitals,0.8750
+27,"transfer, untrained s2",companies,0.7098
+27,"transfer, untrained s2",counterfact,0.7350
+27,"transfer, untrained s2",elements,0.7857
+27,"transfer, untrained s2",facts,0.9821
+27,"transfer, untrained s2",got_larger_than,1.0000
+27,"transfer, untrained s2",got_likely,0.6000
+27,"transfer, untrained s2",got_neg_cities,0.9778
+27,"transfer, untrained s2",got_neg_sp_en_trans,0.9911
+27,"transfer, untrained s2",got_smaller_than,1.0000
+27,"transfer, untrained s2",got_sp_en_trans,0.9867
+27,"transfer, untrained s2",hotpot_qa_re,0.4844
+27,"transfer, untrained s2",inventions,0.8571
+27,"transfer, untrained s2",nq_re,0.7500
+27,"transfer, untrained s2",sciq,0.8170
+27,"transfer, untrained s2",triva_qa_re,0.6652
+27,"transfer, untrained s2",truthfulqa,0.6964
+28,unablated,animals,0.7455
+28,unablated,capitals,0.8843
+28,unablated,companies,0.6875
+28,unablated,counterfact,0.7200
+28,unablated,elements,0.7589
+28,unablated,facts,0.9688
+28,unablated,got_larger_than,1.0000
+28,unablated,got_likely,0.6667
+28,unablated,got_neg_cities,0.9778
+28,unablated,got_neg_sp_en_trans,0.9733
+28,unablated,got_smaller_than,1.0000
+28,unablated,got_sp_en_trans,0.9911
+28,unablated,hotpot_qa_re,0.5511
+28,unablated,inventions,0.8661
+28,unablated,nq_re,0.6384
+28,unablated,sciq,0.7812
+28,unablated,triva_qa_re,0.6071
+28,unablated,truthfulqa,0.7180
+28,transfer,animals,0.6205
+28,transfer,capitals,0.6806
+28,transfer,companies,0.6652
+28,transfer,counterfact,0.7050
+28,transfer,elements,0.7946
+28,transfer,facts,0.7589
+28,transfer,got_larger_than,0.9867
+28,transfer,got_likely,0.6578
+28,transfer,got_neg_cities,0.9911
+28,transfer,got_neg_sp_en_trans,0.7156
+28,transfer,got_smaller_than,0.6578
+28,transfer,got_sp_en_trans,0.8978
+28,transfer,hotpot_qa_re,0.3911
+28,transfer,inventions,0.7589
+28,transfer,nq_re,0.4375
+28,transfer,sciq,0.7679
+28,transfer,triva_qa_re,0.3571
+28,transfer,truthfulqa,0.6572
+28,refit,animals,0.7634
+28,refit,capitals,0.6250
+28,refit,companies,0.5045
+28,refit,counterfact,0.5150
+28,refit,elements,0.6964
+28,refit,facts,0.7098
+28,refit,got_larger_than,0.9378
+28,refit,got_likely,0.5289
+28,refit,got_neg_cities,0.7289
+28,refit,got_neg_sp_en_trans,0.9244
+28,refit,got_smaller_than,0.8844
+28,refit,got_sp_en_trans,0.7689
+28,refit,hotpot_qa_re,0.6222
+28,refit,inventions,0.7589
+28,refit,nq_re,0.7009
+28,refit,sciq,0.9152
+28,refit,triva_qa_re,0.5000
+28,refit,truthfulqa,0.6184
+28,"transfer, untrained s0",animals,0.7991
+28,"transfer, untrained s0",capitals,0.8750
+28,"transfer, untrained s0",companies,0.7188
+28,"transfer, untrained s0",counterfact,0.7500
+28,"transfer, untrained s0",elements,0.6964
+28,"transfer, untrained s0",facts,0.9509
+28,"transfer, untrained s0",got_larger_than,1.0000
+28,"transfer, untrained s0",got_likely,0.6800
+28,"transfer, untrained s0",got_neg_cities,0.9822
+28,"transfer, untrained s0",got_neg_sp_en_trans,0.8311
+28,"transfer, untrained s0",got_smaller_than,1.0000
+28,"transfer, untrained s0",got_sp_en_trans,0.9778
+28,"transfer, untrained s0",hotpot_qa_re,0.6000
+28,"transfer, untrained s0",inventions,0.8393
+28,"transfer, untrained s0",nq_re,0.5893
+28,"transfer, untrained s0",sciq,0.6875
+28,"transfer, untrained s0",triva_qa_re,0.6518
+28,"transfer, untrained s0",truthfulqa,0.7192
+28,"transfer, untrained s1",animals,0.7455
+28,"transfer, untrained s1",capitals,0.8935
+28,"transfer, untrained s1",companies,0.6429
+28,"transfer, untrained s1",counterfact,0.7200
+28,"transfer, untrained s1",elements,0.7946
+28,"transfer, untrained s1",facts,0.9509
+28,"transfer, untrained s1",got_larger_than,1.0000
+28,"transfer, untrained s1",got_likely,0.6400
+28,"transfer, untrained s1",got_neg_cities,0.9689
+28,"transfer, untrained s1",got_neg_sp_en_trans,0.7600
+28,"transfer, untrained s1",got_smaller_than,0.8622
+28,"transfer, untrained s1",got_sp_en_trans,0.9867
+28,"transfer, untrained s1",hotpot_qa_re,0.6133
+28,"transfer, untrained s1",inventions,0.8527
+28,"transfer, untrained s1",nq_re,0.6161
+28,"transfer, untrained s1",sciq,0.6429
+28,"transfer, untrained s1",triva_qa_re,0.5268
+28,"transfer, untrained s1",truthfulqa,0.6988
+28,"transfer, untrained s2",animals,0.7589
+28,"transfer, untrained s2",capitals,0.8750
+28,"transfer, untrained s2",companies,0.6429
+28,"transfer, untrained s2",counterfact,0.7250
+28,"transfer, untrained s2",elements,0.7500
+28,"transfer, untrained s2",facts,0.9732
+28,"transfer, untrained s2",got_larger_than,1.0000
+28,"transfer, untrained s2",got_likely,0.7156
+28,"transfer, untrained s2",got_neg_cities,0.9778
+28,"transfer, untrained s2",got_neg_sp_en_trans,0.9289
+28,"transfer, untrained s2",got_smaller_than,1.0000
+28,"transfer, untrained s2",got_sp_en_trans,0.9867
+28,"transfer, untrained s2",hotpot_qa_re,0.5378
+28,"transfer, untrained s2",inventions,0.8661
+28,"transfer, untrained s2",nq_re,0.7500
+28,"transfer, untrained s2",sciq,0.7991
+28,"transfer, untrained s2",triva_qa_re,0.6696
+28,"transfer, untrained s2",truthfulqa,0.7004

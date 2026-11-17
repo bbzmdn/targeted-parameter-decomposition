@@ -145,14 +145,20 @@ def activation_features(
     tokenizer: PreTrainedTokenizerBase,
     texts: list[str],
     layers: list[int],
-) -> np.ndarray:
-    """[n_texts, n_layers * d_model]: residual stream at the last token, at the input of each layer."""
-    rows = []
+) -> tuple[np.ndarray, np.ndarray]:
+    """Residual stream at the input of each layer, [n_texts, n_layers * d_model] each: at the last
+    token, and averaged over the tokens (the pooling of the CI features)."""
+    last_rows, mean_rows = [], []
     for text in texts:
         ids = torch.tensor([tokenizer.encode(text)]).to("cuda")
         hidden = component_model.target_model(ids, output_hidden_states=True).hidden_states
-        rows.append(torch.cat([hidden[layer][0, -1].float() for layer in layers]).cpu().numpy())
-    return np.stack(rows)
+        last_rows.append(
+            torch.cat([hidden[layer][0, -1].float() for layer in layers]).cpu().numpy()
+        )
+        mean_rows.append(
+            torch.cat([hidden[layer][0].float().mean(0) for layer in layers]).cpu().numpy()
+        )
+    return np.stack(last_rows), np.stack(mean_rows)
 
 
 def fit_l1(x: np.ndarray, y: np.ndarray, c: float) -> tuple[StandardScaler, LogisticRegression]:
@@ -494,18 +500,23 @@ def main() -> None:
             f"{name:45s} acc={np.mean(list(result.accuracy.values())):.3f} auc={np.mean(list(result.auc.values())):.3f}"
         )
 
-    x_act = activation_features(component_model, tokenizer, data.texts, layers)
-    add("Mass-mean, activations", x_act.shape[1], leave_one_domain_out(x_act, data, mass_mean))
-    add(
-        "Logistic regression, activations",
-        x_act.shape[1],
-        leave_one_domain_out(x_act, data, logistic_regression(None)),
-    )
-    add(
-        f"Logistic regression, activations (PCA {N_PCA})",
-        N_PCA,
-        leave_one_domain_out(x_act, data, logistic_regression(N_PCA)),
-    )
+    x_act_last, x_act_mean = activation_features(component_model, tokenizer, data.texts, layers)
+    for x_act, pooling in ((x_act_last, ""), (x_act_mean, ", mean over tokens")):
+        add(
+            f"Mass-mean, activations{pooling}",
+            x_act.shape[1],
+            leave_one_domain_out(x_act, data, mass_mean),
+        )
+        add(
+            f"Logistic regression, activations{pooling}",
+            x_act.shape[1],
+            leave_one_domain_out(x_act, data, logistic_regression(None)),
+        )
+        add(
+            f"Logistic regression, activations (PCA {N_PCA}){pooling}",
+            N_PCA,
+            leave_one_domain_out(x_act, data, logistic_regression(N_PCA)),
+        )
 
     x_untrained = ci_features(component_model, config, tokenizer, data.texts)
     add(

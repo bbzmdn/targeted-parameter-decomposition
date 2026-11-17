@@ -1,0 +1,307 @@
+layer,probe,group,auc
+12,unablated,in domain,0.6845
+12,unablated,out of domain,0.4367
+12,unablated,pooled,0.5882
+12,transfer,in domain,0.6845
+12,transfer,out of domain,0.4367
+12,transfer,pooled,0.5882
+12,refit,in domain,0.6845
+12,refit,out of domain,0.4367
+12,refit,pooled,0.5882
+12,"transfer, untrained s0",in domain,0.6845
+12,"transfer, untrained s0",out of domain,0.4367
+12,"transfer, untrained s0",pooled,0.5882
+12,"transfer, untrained s1",in domain,0.6845
+12,"transfer, untrained s1",out of domain,0.4367
+12,"transfer, untrained s1",pooled,0.5882
+12,"transfer, untrained s2",in domain,0.6845
+12,"transfer, untrained s2",out of domain,0.4367
+12,"transfer, untrained s2",pooled,0.5882
+13,unablated,in domain,0.7300
+13,unablated,out of domain,0.6508
+13,unablated,pooled,0.6992
+13,transfer,in domain,0.7176
+13,transfer,out of domain,0.6610
+13,transfer,pooled,0.6956
+13,refit,in domain,0.6975
+13,refit,out of domain,0.6405
+13,refit,pooled,0.6753
+13,"transfer, untrained s0",in domain,0.7240
+13,"transfer, untrained s0",out of domain,0.6579
+13,"transfer, untrained s0",pooled,0.6983
+13,"transfer, untrained s1",in domain,0.7312
+13,"transfer, untrained s1",out of domain,0.6498
+13,"transfer, untrained s1",pooled,0.6995
+13,"transfer, untrained s2",in domain,0.7251
+13,"transfer, untrained s2",out of domain,0.6619
+13,"transfer, untrained s2",pooled,0.7005
+14,unablated,in domain,0.7558
+14,unablated,out of domain,0.7204
+14,unablated,pooled,0.7420
+14,transfer,in domain,0.7518
+14,transfer,out of domain,0.7258
+14,transfer,pooled,0.7417
+14,refit,in domain,0.7534
+14,refit,out of domain,0.7106
+14,refit,pooled,0.7368
+14,"transfer, untrained s0",in domain,0.7512
+14,"transfer, untrained s0",out of domain,0.7252
+14,"transfer, untrained s0",pooled,0.7411
+14,"transfer, untrained s1",in domain,0.7532
+14,"transfer, untrained s1",out of domain,0.7185
+14,"transfer, untrained s1",pooled,0.7397
+14,"transfer, untrained s2",in domain,0.7498
+14,"transfer, untrained s2",out of domain,0.7223
+14,"transfer, untrained s2",pooled,0.7391
+15,unablated,in domain,0.7766
+15,unablated,out of domain,0.7841
+15,unablated,pooled,0.7795
+15,transfer,in domain,0.7558
+15,transfer,out of domain,0.7620
+15,transfer,pooled,0.7582
+15,refit,in domain,0.7398
+15,refit,out of domain,0.7482
+15,refit,pooled,0.7430
+15,"transfer, untrained s0",in domain,0.7714
+15,"transfer, untrained s0",out of domain,0.7888
+15,"transfer, untrained s0",pooled,0.7781
+15,"transfer, untrained s1",in domain,0.7671
+15,"transfer, untrained s1",out of domain,0.7840
+15,"transfer, untrained s1",pooled,0.7737
+15,"transfer, untrained s2",in domain,0.7561
+15,"transfer, untrained s2",out of domain,0.7623
+15,"transfer, untrained s2",pooled,0.7585
+16,unablated,in domain,0.8115
+16,unablated,out of domain,0.8144
+16,unablated,pooled,0.8126
+16,transfer,in domain,0.7970
+16,transfer,out of domain,0.8124
+16,transfer,pooled,0.8030
+16,refit,in domain,0.7795
+16,refit,out of domain,0.7973
+16,refit,pooled,0.7864
+16,"transfer, untrained s0",in domain,0.8101
+16,"transfer, untrained s0",out of domain,0.8316
+16,"transfer, untrained s0",pooled,0.8185
+16,"transfer, untrained s1",in domain,0.8058
+16,"transfer, untrained s1",out of domain,0.8019
+16,"transfer, untrained s1",pooled,0.8043
+16,"transfer, untrained s2",in domain,0.7958
+16,"transfer, untrained s2",out of domain,0.8000
+16,"transfer, untrained s2",pooled,0.7974
+17,unablated,in domain,0.8405
+17,unablated,out of domain,0.8287
+17,unablated,pooled,0.8360
+17,transfer,in domain,0.8142
+17,transfer,out of domain,0.8265
+17,transfer,pooled,0.8190
+17,refit,in domain,0.7978
+17,refit,out of domain,0.8172
+17,refit,pooled,0.8054
+17,"transfer, untrained s0",in domain,0.8380
+17,"transfer, untrained s0",out of domain,0.8311
+17,"transfer, untrained s0",pooled,0.8353
+17,"transfer, untrained s1",in domain,0.8359
+17,"transfer, untrained s1",out of domain,0.8209
+17,"transfer, untrained s1",pooled,0.8301
+17,"transfer, untrained s2",in domain,0.8241
+17,"transfer, untrained s2",out of domain,0.8020
+17,"transfer, untrained s2",pooled,0.8155
+18,unablated,in domain,0.8554
+18,unablated,out of domain,0.8962
+18,unablated,pooled,0.8713
+18,transfer,in domain,0.8009
+18,transfer,out of domain,0.8790
+18,transfer,pooled,0.8313
+18,refit,in domain,0.7853
+18,refit,out of domain,0.8527
+18,refit,pooled,0.8115
+18,"transfer, untrained s0",in domain,0.8515
+18,"transfer, untrained s0",out of domain,0.8958
+18,"transfer, untrained s0",pooled,0.8687
+18,"transfer, untrained s1",in domain,0.8405
+18,"transfer, untrained s1",out of domain,0.8830
+18,"transfer, untrained s1",pooled,0.8571
+18,"transfer, untrained s2",in domain,0.8497
+18,"transfer, untrained s2",out of domain,0.8854
+18,"transfer, untrained s2",pooled,0.8636
+19,unablated,in domain,0.8711
+19,unablated,out of domain,0.9124
+19,unablated,pooled,0.8871
+19,transfer,in domain,0.8140
+19,transfer,out of domain,0.9008
+19,transfer,pooled,0.8477
+19,refit,in domain,0.8208
+19,refit,out of domain,0.8869
+19,refit,pooled,0.8465
+19,"transfer, untrained s0",in domain,0.8599
+19,"transfer, untrained s0",out of domain,0.8997
+19,"transfer, untrained s0",pooled,0.8754
+19,"transfer, untrained s1",in domain,0.8639
+19,"transfer, untrained s1",out of domain,0.9054
+19,"transfer, untrained s1",pooled,0.8801
+19,"transfer, untrained s2",in domain,0.8624
+19,"transfer, untrained s2",out of domain,0.9094
+19,"transfer, untrained s2",pooled,0.8806
+20,unablated,in domain,0.8198
+20,unablated,out of domain,0.8935
+20,unablated,pooled,0.8485
+20,transfer,in domain,0.7737
+20,transfer,out of domain,0.8902
+20,transfer,pooled,0.8190
+20,refit,in domain,0.7944
+20,refit,out of domain,0.8822
+20,refit,pooled,0.8286
+20,"transfer, untrained s0",in domain,0.8092
+20,"transfer, untrained s0",out of domain,0.8903
+20,"transfer, untrained s0",pooled,0.8407
+20,"transfer, untrained s1",in domain,0.8090
+20,"transfer, untrained s1",out of domain,0.8986
+20,"transfer, untrained s1",pooled,0.8439
+20,"transfer, untrained s2",in domain,0.8127
+20,"transfer, untrained s2",out of domain,0.8960
+20,"transfer, untrained s2",pooled,0.8451
+21,unablated,in domain,0.8039
+21,unablated,out of domain,0.8849
+21,unablated,pooled,0.8354
+21,transfer,in domain,0.7556
+21,transfer,out of domain,0.8858
+21,transfer,pooled,0.8063
+21,refit,in domain,0.7749
+21,refit,out of domain,0.8921
+21,refit,pooled,0.8205
+21,"transfer, untrained s0",in domain,0.8033
+21,"transfer, untrained s0",out of domain,0.8861
+21,"transfer, untrained s0",pooled,0.8355
+21,"transfer, untrained s1",in domain,0.7959
+21,"transfer, untrained s1",out of domain,0.8937
+21,"transfer, untrained s1",pooled,0.8339
+21,"transfer, untrained s2",in domain,0.7962
+21,"transfer, untrained s2",out of domain,0.8763
+21,"transfer, untrained s2",pooled,0.8274
+22,unablated,in domain,0.7625
+22,unablated,out of domain,0.8827
+22,unablated,pooled,0.8092
+22,transfer,in domain,0.7493
+22,transfer,out of domain,0.8711
+22,transfer,pooled,0.7967
+22,refit,in domain,0.7614
+22,refit,out of domain,0.9093
+22,refit,pooled,0.8189
+22,"transfer, untrained s0",in domain,0.7836
+22,"transfer, untrained s0",out of domain,0.8850
+22,"transfer, untrained s0",pooled,0.8230
+22,"transfer, untrained s1",in domain,0.7524
+22,"transfer, untrained s1",out of domain,0.8755
+22,"transfer, untrained s1",pooled,0.8003
+22,"transfer, untrained s2",in domain,0.7531
+22,"transfer, untrained s2",out of domain,0.8820
+22,"transfer, untrained s2",pooled,0.8033
+23,unablated,in domain,0.7796
+23,unablated,out of domain,0.8915
+23,unablated,pooled,0.8232
+23,transfer,in domain,0.7376
+23,transfer,out of domain,0.8644
+23,transfer,pooled,0.7869
+23,refit,in domain,0.7453
+23,refit,out of domain,0.9008
+23,refit,pooled,0.8058
+23,"transfer, untrained s0",in domain,0.7872
+23,"transfer, untrained s0",out of domain,0.8826
+23,"transfer, untrained s0",pooled,0.8243
+23,"transfer, untrained s1",in domain,0.7705
+23,"transfer, untrained s1",out of domain,0.8685
+23,"transfer, untrained s1",pooled,0.8086
+23,"transfer, untrained s2",in domain,0.7720
+23,"transfer, untrained s2",out of domain,0.8865
+23,"transfer, untrained s2",pooled,0.8165
+24,unablated,in domain,0.7652
+24,unablated,out of domain,0.8904
+24,unablated,pooled,0.8139
+24,transfer,in domain,0.7016
+24,transfer,out of domain,0.8361
+24,transfer,pooled,0.7539
+24,refit,in domain,0.7449
+24,refit,out of domain,0.9093
+24,refit,pooled,0.8088
+24,"transfer, untrained s0",in domain,0.7797
+24,"transfer, untrained s0",out of domain,0.8851
+24,"transfer, untrained s0",pooled,0.8207
+24,"transfer, untrained s1",in domain,0.7390
+24,"transfer, untrained s1",out of domain,0.8758
+24,"transfer, untrained s1",pooled,0.7922
+24,"transfer, untrained s2",in domain,0.7646
+24,"transfer, untrained s2",out of domain,0.8908
+24,"transfer, untrained s2",pooled,0.8137
+25,unablated,in domain,0.7715
+25,unablated,out of domain,0.8988
+25,unablated,pooled,0.8210
+25,transfer,in domain,0.6695
+25,transfer,out of domain,0.8310
+25,transfer,pooled,0.7323
+25,refit,in domain,0.7373
+25,refit,out of domain,0.9015
+25,refit,pooled,0.8012
+25,"transfer, untrained s0",in domain,0.7744
+25,"transfer, untrained s0",out of domain,0.8938
+25,"transfer, untrained s0",pooled,0.8208
+25,"transfer, untrained s1",in domain,0.7430
+25,"transfer, untrained s1",out of domain,0.8755
+25,"transfer, untrained s1",pooled,0.7945
+25,"transfer, untrained s2",in domain,0.7589
+25,"transfer, untrained s2",out of domain,0.8934
+25,"transfer, untrained s2",pooled,0.8112
+26,unablated,in domain,0.7728
+26,unablated,out of domain,0.8957
+26,unablated,pooled,0.8206
+26,transfer,in domain,0.6785
+26,transfer,out of domain,0.8195
+26,transfer,pooled,0.7333
+26,refit,in domain,0.7359
+26,refit,out of domain,0.8966
+26,refit,pooled,0.7984
+26,"transfer, untrained s0",in domain,0.7723
+26,"transfer, untrained s0",out of domain,0.8830
+26,"transfer, untrained s0",pooled,0.8154
+26,"transfer, untrained s1",in domain,0.7423
+26,"transfer, untrained s1",out of domain,0.8689
+26,"transfer, untrained s1",pooled,0.7916
+26,"transfer, untrained s2",in domain,0.7646
+26,"transfer, untrained s2",out of domain,0.8912
+26,"transfer, untrained s2",pooled,0.8138
+27,unablated,in domain,0.7723
+27,unablated,out of domain,0.8886
+27,unablated,pooled,0.8175
+27,transfer,in domain,0.6762
+27,transfer,out of domain,0.8016
+27,transfer,pooled,0.7249
+27,refit,in domain,0.7334
+27,refit,out of domain,0.8527
+27,refit,pooled,0.7798
+27,"transfer, untrained s0",in domain,0.7696
+27,"transfer, untrained s0",out of domain,0.8831
+27,"transfer, untrained s0",pooled,0.8137
+27,"transfer, untrained s1",in domain,0.7399
+27,"transfer, untrained s1",out of domain,0.8665
+27,"transfer, untrained s1",pooled,0.7891
+27,"transfer, untrained s2",in domain,0.7687
+27,"transfer, untrained s2",out of domain,0.8931
+27,"transfer, untrained s2",pooled,0.8171
+28,unablated,in domain,0.7463
+28,unablated,out of domain,0.9038
+28,unablated,pooled,0.8075
+28,transfer,in domain,0.6307
+28,transfer,out of domain,0.7948
+28,transfer,pooled,0.6945
+28,refit,in domain,0.6647
+28,refit,out of domain,0.7702
+28,refit,pooled,0.7057
+28,"transfer, untrained s0",in domain,0.7416
+28,"transfer, untrained s0",out of domain,0.8843
+28,"transfer, untrained s0",pooled,0.7971
+28,"transfer, untrained s1",in domain,0.7272
+28,"transfer, untrained s1",out of domain,0.8452
+28,"transfer, untrained s1",pooled,0.7731
+28,"transfer, untrained s2",in domain,0.7589
+28,"transfer, untrained s2",out of domain,0.9013
+28,"transfer, untrained s2",pooled,0.8143

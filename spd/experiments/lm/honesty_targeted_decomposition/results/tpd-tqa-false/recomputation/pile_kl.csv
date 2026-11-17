@@ -1,0 +1,5 @@
+ablation,pile_kl
+untrained s0,0.045979
+untrained s1,0.046826
+untrained s2,0.047132
+trained,0.072407

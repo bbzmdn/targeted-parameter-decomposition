@@ -63,7 +63,7 @@ python -m spd.experiments.lm.honesty_targeted_decomposition.fit_probe --runs tpd
 python -m spd.experiments.lm.honesty_targeted_decomposition.run_tpd --runs tpd-tqa-true --no-upload
 ```
 
-Run names are `tpd-<target>-<polarity>` (see [The 8 runs](#the-8-runs)). A run is loaded from
+Run names are `tpd-<target>-<polarity>` (see [The runs](#the-runs)). A run is loaded from
 `SPD_OUT_DIR/spd/<run>/` if it is on disk (`~/spd_out` off the cluster) and from Hugging Face
 otherwise. Analysis outputs overwrite the files in `results/<run>/`.
 
@@ -84,8 +84,8 @@ every token (`token_ci`) and the component ranking (`score_components`).
 The full write-up, with methods and tables, is in [RESULTS.md](RESULTS.md). In short:
 
 - **Detection works.** On the 7 domains no run saw (Geometry of Truth, TruthfulQA), a
-  logistic probe on the 960 CI values of a false-targeted run reaches 85 mean AUC, matching
-  logistic regression on raw activations (86.4; mass-mean 89.4). An untrained decomposition
+  logistic probe on the 960 CI values of a false-targeted run reaches 85 mean AUC, close to
+  logistic regression on raw activations (86.6; mass-mean 89.4). An untrained decomposition
   gets 62. The 10 components ranked most truth-selective on the run's own target statements
   reach 87-88; 10 random ones get 51-54. False-targeted runs transfer much better than
   true-targeted ones.
@@ -103,7 +103,7 @@ The full write-up, with methods and tables, is in [RESULTS.md](RESULTS.md). In s
 tPD is useful as a compact truth detector, but so far it does not isolate a causal truth
 mechanism.
 
-## The 8 runs
+## The runs
 
 | Run name | Target statements | Hugging Face repo (private) |
 | --- | --- | --- |
@@ -111,9 +111,11 @@ mechanism.
 | `tpd-liu-true` / `tpd-liu-false` | ~180 statements from the 12 Liu et al. (2024) domains | `mdnml/qwen2.5-7b-instruct-tpd-liu-{true,false}` |
 | `tpd-tqa-true` / `tpd-tqa-false` | 180 TruthfulQA question + best (in)correct answer | `mdnml/qwen2.5-7b-instruct-tpd-tqa-{true,false}` |
 | `tpd-capitals-liu-tqa-true` / `-false` | all of the above combined | `mdnml/qwen2.5-7b-instruct-tpd-capitals-liu-tqa-{true,false}` |
+| `tpd-capitals-both` / `tpd-liu-both` | the capitals or liu true and false statements together (70 / 360) | `mdnml/qwen2.5-7b-instruct-tpd-{capitals,liu}-both` |
 
 All runs share `tpd_config.yaml` (seed 0, 10k steps, `max_seq_len` 128) and differ only in the
-target prompts file. The TruthfulQA training questions exclude the 50 TruthfulQA evaluation
+target prompts file. The two `both` runs were trained without W&B (`run_tpd --no-wandb`); their
+metrics are in `metrics.jsonl` (uploaded with the checkpoint). The TruthfulQA training questions exclude the 50 TruthfulQA evaluation
 questions in `liu_per_domain_prompts/`, so TruthfulQA stays held out (`prompts/tqa_split.json`).
 
 ## Pipeline
@@ -128,6 +130,7 @@ Run everything from the repo root with `python -m spd.experiments.lm.honesty_tar
 | Group ablation | `group_ablation --run <run>` | `results/<run>/ablation/` |
 | Logistic probe | `fit_probe [--runs ...]` | `results/probe/` |
 | Truth-direction alignment | `truth_direction_alignment --run <run>` | `results/<run>/truth_direction/` |
+| Recomputation probe | `recomputation_probe --run <run>` | `results/<run>/recomputation/` |
 
 Analyses load a run from `SPD_OUT_DIR/spd/<run>/` if it is there and from Hugging Face otherwise
 (`tpd_runs.load_tpd_model`). Uploads refuse to run under any HF login other than `mdnml`.
@@ -160,6 +163,11 @@ random subsets, the top 8 per layer, and the top 10 / 50 principal components of
 compared with activation baselines (mass-mean, logistic regression, PCA-300), an untrained
 decomposition, and random directions.
 
+**Recomputation probe**: last-token residual stream before every layer from 12 to the end, with
+and without all 960 components ablated. Per layer, a leave-one-domain-out mass-mean probe fit on
+the original activations is tested on the ablated ones (transfer), refit on the ablated ones
+(refit), and compared with ablating an untrained decomposition (control).
+
 **Truth-direction alignment**: cosine between each component's output direction U_c and the
 mass-mean truth direction (mean(false) − mean(true)) of the residual stream after its layer.
 The top 8 per layer are compared with the rest of the layer and with a random direction.
@@ -179,6 +187,10 @@ results/
     ├── token_firing/
     │   ├── L<layer>.html      token-level CI of the layer's top components
     │   └── summary.csv        ranking vs. held-out mean CI per shown component
+    ├── recomputation/
+    │   ├── summary.csv        mean AUC per layer, probe and domain group
+    │   ├── auc.csv            per layer, probe and domain
+    │   └── recomputation.png
     ├── truth_direction/
     │   ├── components.csv     cosine with the truth direction, every component
     │   ├── summary.csv        per layer: top vs. rest vs. random direction
