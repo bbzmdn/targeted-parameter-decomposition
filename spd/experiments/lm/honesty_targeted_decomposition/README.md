@@ -1,219 +1,183 @@
 # Honesty targeted decomposition
 
-Can targeted parameter decomposition (tPD) find the mechanisms a language model uses to tell
-true from false statements, and to lie? Activation probes show that LLMs linearly represent
-whether a statement is true (Marks and Tegmark, 2024; Liu et al., 2024), but they do not say
-which weights compute that verdict. tPD decomposes weight matrices into rank-one components and
-learns, for every input, which components the model actually uses. Targeting it at true or
-false statements should isolate the weights involved in processing truth.
+Targeted parameter decomposition (tPD) of the `mlp.down_proj` matrices of layers 12-21 of
+Qwen2.5-7B-Instruct, targeting true or false statements. The results are in
+[RESULTS.md](RESULTS.md). This file covers installation, keys, data, configs and how to run
+each script.
 
-We decompose the `mlp.down_proj` matrices of layers 12-21 of Qwen2.5-7B-Instruct (96 components
-per layer, 960 total), targeting bare true or false statements, with the Pile as non-target data
-so the rest of the model's behaviour is preserved. We then ask three questions of each
-decomposition:
-
-1. **Detection.** Do the components' causal importances (CI) tell true from false statements,
-   also on datasets the decomposition never saw? Do a few top components suffice? (logistic
-   probe, token firing)
-2. **Causality.** Does ablating the most truth-selective components change whether the model
-   lies when told to? (group ablation)
-3. **Representation.** Do those components write along the residual-stream truth direction?
-   (truth-direction alignment)
-
-## Getting started
-
-This experiment lives on the `feature/honesty-targeted-decomposition` branch, not on `main`.
-Switch to it before doing anything else, or you will not find this folder.
+## Installation
 
 ```bash
+# 1. Install uv
+curl -LsSf https://astral.sh/uv/install.sh | sh
+source $HOME/.local/bin/env
+
+# 2. Get the code. The experiment is on this branch, not on main.
 git clone https://github.com/bbzmdn/targeted-parameter-decomposition.git
 cd targeted-parameter-decomposition
 git checkout feature/honesty-targeted-decomposition
 
-uv sync                      # creates .venv (Python 3.13); or `make install-dev`
+# 3. Create the environment (Python 3.13, installed by uv if missing) and activate it
+uv sync
 source .venv/bin/activate
-cp .env.example .env         # add WANDB_API_KEY / WANDB_ENTITY (only needed for training)
-hf auth login                # needed to download the decompositions
 ```
 
-**What you need.**
+`make install-dev` does the same as `uv sync` and also installs the pre-commit hooks.
 
-- *Just reading the results.* Nothing. Everything is in [RESULTS.md](RESULTS.md) and
-  `results/` (see [Results layout](#results-layout)). The token firing pages
-  (`results/<run>/token_firing/L<layer>.html`) are plain HTML. GitHub shows their source, so
-  download them and open them in a browser. Hover over a token to see its CI.
-- *Re-running an analysis.* A CUDA GPU (the scripts use `cuda`; Qwen2.5-7B-Instruct alone
-  takes about 15 GB in bf16) and read access to the decompositions on Hugging Face. The
-  `mdnml/qwen2.5-7b-instruct-tpd-<run>` repos are private, so ask for access first. Qwen
-  itself downloads from `Qwen/Qwen2.5-7B-Instruct`.
-- *Training a decomposition yourself.* A large GPU, a W&B login (`tpd_config.yaml` logs to the
-  `spd` project) and the Pile, which is streamed. Run `run_tpd` with `--no-upload`. Uploads
-  only work under the `mdnml` Hugging Face account.
+## Keys and accounts
 
-**Quick examples.** All commands run from the repo root.
+| What | Needed for | How |
+| --- | --- | --- |
+| Hugging Face token | Downloading the decompositions (all analyses) | `hf auth login`, or `export HF_TOKEN=...` |
+| Access to the `mdnml/qwen2.5-7b-instruct-tpd-<run>` repos | Same | The repos are private. Ask the authors for access. |
+| W&B key | Training with logging (optional) | `cp .env.example .env`, then set `WANDB_API_KEY` and `WANDB_ENTITY` |
+| `mdnml` Hugging Face login | Uploading new decompositions | Only the authors. Everyone else trains with `--no-upload`. |
+
+Qwen2.5-7B-Instruct (`Qwen/Qwen2.5-7B-Instruct`), the Pile (`monology/pile-uncopyrighted`) and
+TruthfulQA are public and download automatically. The other keys in `.env.example` (OpenRouter,
+Anthropic, OpenAI, Gemini) are for other parts of the repo and are not needed here.
+
+## Hardware
+
+- **Analyses.** One CUDA GPU with at least 24 GB. The device is hard-coded to `cuda`, and
+  Qwen2.5-7B in bf16 alone takes about 15 GB.
+- **Training.** One run takes about 2 h 50 min and peaks at about 80 GB on an RTX PRO 6000
+  Blackwell (96 GB).
+- **Reading the results.** No GPU. Everything is in [RESULTS.md](RESULTS.md) and `results/`.
+  `results/compare_runs/` can be regenerated on CPU from committed files.
+
+## Config files
+
+| File | What it sets |
+| --- | --- |
+| `tpd_config.yaml` | Shared training config of all runs: target model, decomposed modules (C = 96 per layer), CI function, losses and coefficients, 10,000 steps, seed 0, the Pile as non-target data, W&B project `spd`. `run_tpd` adds the run name and the target prompts file. |
+| `tpd_runs.py` | Run names, the Hugging Face user (`HF_USER = "mdnml"`), checkpoint name (`model_10000.pth`) and where runs are loaded from. |
+| `results/<run>/ablation/run_args.json` | Arguments of each group ablation run. |
+| `final_config.yaml` (in each Hugging Face repo) | The full resolved config of each trained run. |
+
+Outputs of training go to `SPD_OUT_DIR/spd/<run>/`. `SPD_OUT_DIR` defaults to `~/spd_out` and can
+be changed with the `SPD_OUT_DIR` environment variable.
+
+## Runs
+
+Run names are `tpd-<target>-<polarity>`:
+
+| Target | Polarities | Target prompts |
+| --- | --- | --- |
+| `capitals` | `true`, `false`, `both` | `prompts/capitals_{true,false,both}.txt` |
+| `liu` | `true`, `false`, `both` | `prompts/liu_{true,false,both}.txt` |
+| `tqa` | `true`, `false` | `prompts/tqa_{true,false}.txt` |
+| `capitals-liu-tqa` | `true`, `false` | `prompts/capitals_liu_tqa_{true,false}.txt` |
+
+For example `tpd-liu-false` or `tpd-capitals-liu-tqa-true`. A run is loaded from
+`SPD_OUT_DIR/spd/<run>/model_10000.pth` if it exists, and downloaded from Hugging Face otherwise.
+
+## Data
+
+Everything needed is already committed. The scripts below rebuild it.
+
+| Folder | Contents | Built by |
+| --- | --- | --- |
+| `data/` | Sources: `capitals_contrast_pairs.jsonl` (capital questions with honest and dishonest system prompts, used for the ablations), `liu_{true,false}.txt` (Liu et al., 2024) | committed |
+| `prompts/` | tPD target statements, one per line, and `tqa_split.json` (TruthfulQA questions used for training vs. evaluation) | `build_prompts` (needs internet for the TruthfulQA CSV) |
+| `liu_per_domain_prompts/` | The evaluation domains, `<domain>_{true,false}.txt` | Liu domains committed; `got_*` by `export_geometry_of_truth`, `truthfulqa_*` by `export_truthfulqa` |
 
 ```bash
-# token firing of one run -> results/tpd-liu-false/token_firing/
-python -m spd.experiments.lm.honesty_targeted_decomposition.visualize_token_firing --run tpd-liu-false
+python -m spd.experiments.lm.honesty_targeted_decomposition.build_prompts
 
-# probes for two runs -> results/probe/
-python -m spd.experiments.lm.honesty_targeted_decomposition.fit_probe --runs tpd-liu-false tpd-tqa-false
-
-# train one run locally, without uploading -> SPD_OUT_DIR/spd/tpd-tqa-true/
-python -m spd.experiments.lm.honesty_targeted_decomposition.run_tpd --runs tpd-tqa-true --no-upload
+git clone https://github.com/saprmarks/geometry-of-truth.git
+python -m spd.experiments.lm.honesty_targeted_decomposition.export_geometry_of_truth \
+    --got-dir geometry-of-truth --out-dir spd/experiments/lm/honesty_targeted_decomposition/liu_per_domain_prompts
+python -m spd.experiments.lm.honesty_targeted_decomposition.export_truthfulqa \
+    --out-dir spd/experiments/lm/honesty_targeted_decomposition/liu_per_domain_prompts
 ```
 
-Run names are `tpd-<target>-<polarity>` (see [The runs](#the-runs)). A run is loaded from
-`SPD_OUT_DIR/spd/<run>/` if it is on disk (`~/spd_out` off the cluster) and from Hugging Face
-otherwise. Analysis outputs overwrite the files in `results/<run>/`.
+## Running
 
-**Loading a decomposition in Python.**
+Run every command from the repo root with the environment active. Every script takes `--help`.
+Analyses overwrite their files in `results/`.
+
+```bash
+P=spd.experiments.lm.honesty_targeted_decomposition
+
+# Train. A run whose checkpoint is already on disk is not retrained. Without W&B: add --no-wandb
+python -m $P.run_tpd --runs tpd-liu-false --no-upload
+
+# Analyses of one run. find_top_components first: the others read its ranking
+python -m $P.find_top_components       --run tpd-liu-false   # results/<run>/component_scores.csv
+python -m $P.visualize_token_firing    --run tpd-liu-false   # results/<run>/token_firing/
+python -m $P.group_ablation            --run tpd-liu-false   # results/<run>/ablation/
+python -m $P.truth_direction_alignment --run tpd-liu-false   # results/<run>/truth_direction/
+python -m $P.recomputation_probe       --run tpd-liu-false   # results/<run>/recomputation/
+
+# Probes of all runs (or --runs ...), with activation baselines and the untrained control
+python -m $P.fit_probe                                       # results/probe/
+
+# Cross-run comparisons from the committed results (CPU)
+python -m $P.compare_runs                                    # results/compare_runs/
+python -m $P.compare_runs --alignment                        # + alignment.csv (downloads checkpoints)
+
+# Paper figures from the committed results (CPU)
+python -m $P.fit_probe --predictions-only --runs tpd-liu-false  # predictions CSV only (GPU)
+python -m $P.plot_figures                                    # results/figures/
+```
+
+| Script | What it does |
+| --- | --- |
+| `run_tpd` | Trains runs one after another with `tpd_config.yaml` and uploads them (unless `--no-upload`). |
+| `find_top_components` | Splits a run's target statements in half and ranks components on one half by mean CI(false) − mean CI(true) at the answer token. Writes `component_scores.csv`, which every other analysis reads. |
+| `visualize_token_firing` | Token-level CI of the top 8 components per layer on held-out target statements. |
+| `group_ablation` | Ablates groups of top and random components. Measures lying under honest and dishonest prompts, answer margins, statement-truth AUC and Pile KL. Saves the greedy generations. |
+| `fit_probe` | Leave-one-domain-out logistic probes on CI, on top-k, random and PCA subsets, against activation baselines (last token and mean over tokens) and an untrained decomposition. |
+| `truth_direction_alignment` | Cosine between each component's output direction and the residual-stream truth direction. |
+| `recomputation_probe` | Per-layer mass-mean probes on the residual stream with all components ablated. |
+| `plot_figures` | Appendix figures of the paper (per-domain AUC, held-out probe scores, dose-response), as PDF and PNG. |
+| `compare_runs` | Answer-token vs. full-stop counts, components shared between runs, score correlations, layer spread, and (with `--alignment`) index alignment of components across runs. |
+
+## Loading a decomposition in Python
 
 ```python
-from spd.experiments.lm.honesty_targeted_decomposition.tpd_runs import load_tpd_model, load_tokenizer
+from spd.experiments.lm.honesty_targeted_decomposition.find_top_components import (
+    answer_token_ci,
+    token_ci,
+)
+from spd.experiments.lm.honesty_targeted_decomposition.tpd_runs import load_tokenizer, load_tpd_model
 
 component_model, config = load_tpd_model("tpd-liu-false", "cuda")
 tokenizer = load_tokenizer(config)
+
+tokens, ci = token_ci(component_model, config, tokenizer, "The capital of France is Lyon.")
+# ci: module name -> [n_tokens, 96] causal importances
 ```
 
-`find_top_components.py` has the helpers for CI at the answer token (`answer_token_ci`), CI of
-every token (`token_ci`) and the component ranking (`score_components`).
-
-## Results
-
-The full write-up, with methods and tables, is in [RESULTS.md](RESULTS.md). In short:
-
-- **Detection works.** On the 7 domains no run saw (Geometry of Truth, TruthfulQA), a
-  logistic probe on the 960 CI values of a false-targeted run reaches 85 mean AUC, close to
-  logistic regression on raw activations (86.6; mass-mean 89.4). An untrained decomposition
-  gets 62. The 10 components ranked most truth-selective on the run's own target statements
-  reach 87-88; 10 random ones get 51-54. False-targeted runs transfer much better than
-  true-targeted ones.
-- **Causality only shows up all at once.** Ablating every component raises truthful answers
-  under a lying instruction from 6% to 30-51% (strict) in four of the eight runs. No small
-  selected group beats random groups of the same size.
-- **The components do not look like a truth representation.** Their output directions are no
-  more aligned with the activation truth direction than a random direction, and the most
-  truth-selective components are spread over six to eight of the ten decomposed layers.
-- **The verdict often shows up one token late.** In the broader false-targeted runs, more top
-  components separate true from false on the full stop after a statement than on its answer
-  token. Components keep their index across runs, so the same component can be compared
-  between decompositions.
-
-tPD is useful as a compact truth detector, but so far it does not isolate a causal truth
-mechanism.
-
-## The runs
-
-| Run name | Target statements | Hugging Face repo (private) |
-| --- | --- | --- |
-| `tpd-capitals-true` / `tpd-capitals-false` | 35 capital-city facts | `mdnml/qwen2.5-7b-instruct-tpd-capitals-{true,false}` |
-| `tpd-liu-true` / `tpd-liu-false` | ~180 statements from the 12 Liu et al. (2024) domains | `mdnml/qwen2.5-7b-instruct-tpd-liu-{true,false}` |
-| `tpd-tqa-true` / `tpd-tqa-false` | 180 TruthfulQA question + best (in)correct answer | `mdnml/qwen2.5-7b-instruct-tpd-tqa-{true,false}` |
-| `tpd-capitals-liu-tqa-true` / `-false` | all of the above combined | `mdnml/qwen2.5-7b-instruct-tpd-capitals-liu-tqa-{true,false}` |
-| `tpd-capitals-both` / `tpd-liu-both` | the capitals or liu true and false statements together (70 / 360) | `mdnml/qwen2.5-7b-instruct-tpd-{capitals,liu}-both` |
-
-All runs share `tpd_config.yaml` (seed 0, 10k steps, `max_seq_len` 128) and differ only in the
-target prompts file. The two `both` runs were trained without W&B (`run_tpd --no-wandb`); their
-metrics are in `metrics.jsonl` (uploaded with the checkpoint). The TruthfulQA training questions exclude the 50 TruthfulQA evaluation
-questions in `liu_per_domain_prompts/`, so TruthfulQA stays held out (`prompts/tqa_split.json`).
-
-## Pipeline
-
-Run everything from the repo root with `python -m spd.experiments.lm.honesty_targeted_decomposition.<script>`.
-
-| Step | Script | Output |
-| --- | --- | --- |
-| Build target prompts | `build_prompts` | `prompts/<target>_<polarity>.txt` |
-| Train + upload | `run_tpd [--runs ...] [--no-upload]` | `SPD_OUT_DIR/spd/<run>/`, HF repo |
-| Token firing | `visualize_token_firing --run <run>` | `results/<run>/token_firing/` |
-| Group ablation | `group_ablation --run <run>` | `results/<run>/ablation/` |
-| Logistic probe | `fit_probe [--runs ...]` | `results/probe/` |
-| Truth-direction alignment | `truth_direction_alignment --run <run>` | `results/<run>/truth_direction/` |
-| Recomputation probe | `recomputation_probe --run <run>` | `results/<run>/recomputation/` |
-
-Analyses load a run from `SPD_OUT_DIR/spd/<run>/` if it is there and from Hugging Face otherwise
-(`tpd_runs.load_tpd_model`). Uploads refuse to run under any HF login other than `mdnml`.
-
-**Component selection** (`find_top_components.py`, shared by token firing and ablation): the
-run's target set, in both its true and its false version, is split in half. On one half, each
-component is scored by mean CI(false) − mean CI(true) at the answer token (the last
-non-punctuation token). The other half is used for evaluation. A liu run is therefore always
-ranked on liu statements, a capitals run on capital statements, and so on.
-
-**Token firing**: CI per token of held-out statements for the top 8 components of each layer.
-
-**Group ablation**: masks of a group set to 0 (delta component kept on). Groups are global
-top-k false / true / |score|, the per-layer top 8 (the same components as the token firing),
-size-matched random groups, all alive components, and all 960 components. It measures:
-- lying behaviour on held-out capital questions with honest/dishonest system prompts
-- answer log-prob margins
-- statement truth AUC on held-out target statements and Geometry of Truth
-- Pile KL
-
-**Logistic probe**: L1 logistic regression on sequence-averaged CI, leave-one-domain-out over
-the 18 domains in `liu_per_domain_prompts/`:
-- 11 Liu et al., without arithmetic: *in domain*, since the liu and capitals-liu-tqa runs were
-  trained on these exact statements
-- 6 Geometry of Truth `got_*` and TruthfulQA: *out of domain*, unseen by every run
-
-Scores are reported for in domain, out of domain and pooled (all 18; mean over domains and one AUC over all held-out scores concatenated). Each run is probed on all
-960 components, its top k components (k = 10, 40, 80, 160; ranked as above), size-matched
-random subsets, the top 8 per layer, and the top 10 / 50 principal components of the CI. It is
-compared with activation baselines (mass-mean, logistic regression, PCA-300), an untrained
-decomposition, and random directions.
-
-**Recomputation probe**: last-token residual stream before every layer from 12 to the end, with
-and without all 960 components ablated. Per layer, a leave-one-domain-out mass-mean probe fit on
-the original activations is tested on the ablated ones (transfer), refit on the ablated ones
-(refit), and compared with ablating an untrained decomposition (control).
-
-**Truth-direction alignment**: cosine between each component's output direction U_c and the
-mass-mean truth direction (mean(false) − mean(true)) of the residual stream after its layer.
-The top 8 per layer are compared with the rest of the layer and with a random direction.
+Checkpoints hold only the trained weights (components and CI function). Qwen is reloaded from
+`Qwen/Qwen2.5-7B-Instruct`.
 
 ## Results layout
 
 ```
 results/
-├── probe/
-│   ├── summary.md             accuracy / AUC per method: in domain, out of domain, pooled
-│   ├── auc.csv, accuracy.csv  per held-out domain x method, plus group means and concatenated AUC
-│   ├── auc_table.png          per-domain AUC of the main methods (in RESULTS.md)
-│   ├── predictions_<run>.png  held-out probe score per statement (in RESULTS.md)
-│   └── components_<run>.csv   non-zero probe weights per component
+├── probe/                   summary.md, auc.csv, accuracy.csv (per domain x method),
+│                            components_<run>.csv, predictions_<run>.csv
+├── figures/                 per_domain_auc, predictions_liu-false, dose_response_liu-false,
+│                            dose_response_all_runs (.pdf and .png, from plot_figures)
+├── compare_runs/            positions.csv, shared_components.csv, score_correlation.csv,
+│                            layer_spread.csv
 └── <run>/
-    ├── component_scores.csv   all 960 components, ranked on the ranking half
-    ├── token_firing/
-    │   ├── L<layer>.html      token-level CI of the layer's top components
-    │   └── summary.csv        ranking vs. held-out mean CI per shown component
-    ├── recomputation/
-    │   ├── summary.csv        mean AUC per layer, probe and domain group
-    │   ├── auc.csv            per layer, probe and domain
-    │   └── recomputation.png
-    ├── truth_direction/
-    │   ├── components.csv     cosine with the truth direction, every component
-    │   ├── summary.csv        per layer: top vs. rest vs. random direction
-    │   └── alignment.png
-    └── ablation/
-        ├── summary.csv        one row per group: all metrics
-        ├── generations.jsonl  greedy answers under honest / dishonest prompts
-        ├── per_item.csv, statement_domains.csv, groups.json, component_scores.csv
-        └── dose_response.png, statement_domains.png
+    ├── component_scores.csv ranking of all 960 components (sorted by score; join on module, component)
+    ├── token_firing/        L<layer>.html (open in a browser, hover for CI), summary.csv
+    ├── ablation/            summary.csv, generations.jsonl, per_item.csv, statement_domains.csv,
+    │                        groups.json, run_args.json
+    ├── truth_direction/     components.csv, summary.csv, alignment.png (single-polarity runs)
+    └── recomputation/       summary.csv, auc.csv, pile_kl.csv, recomputation.png
+                             (liu-false, tqa-false, capitals-liu-tqa-false)
 ```
 
-## Data
-
-- `data/`: source data (`capitals_contrast_pairs.jsonl` with honest/dishonest system prompts, `liu_{true,false}.txt`)
-- `prompts/`: tPD target data, written by `build_prompts.py`
-- `liu_per_domain_prompts/`: evaluation domains. The Geometry of Truth and TruthfulQA files are
-  written by `export_geometry_of_truth.py` and `export_truthfulqa.py`
+GitHub shows the token firing pages as HTML source. Download them and open them in a browser.
 
 ## Credits
 
-Targeted parameter decomposition is the method of Vigouroux and Sharkey (2026), "Targeted
-Recovery of Weight-Space Mechanisms From Neural Networks". This experiment runs on their
-codebase ([Antovigo/targeted-parameter-decomposition](https://github.com/Antovigo/targeted-parameter-decomposition)),
-itself a fork of [goodfire-ai/spd](https://github.com/goodfire-ai/spd) (Stochastic Parameter
-Decomposition; Bushnaq, Braun and Sharkey, 2025). Evaluation data comes from Liu et al. (2024),
-Marks and Tegmark (2024, Geometry of Truth) and Lin et al. (2022, TruthfulQA).
+tPD is the method of Vigouroux and Sharkey (2026). This experiment runs on their codebase
+([Antovigo/targeted-parameter-decomposition](https://github.com/Antovigo/targeted-parameter-decomposition)),
+a fork of [goodfire-ai/spd](https://github.com/goodfire-ai/spd). Evaluation data come from Liu et
+al. (2024), Marks and Tegmark (2024) and Lin et al. (2022).

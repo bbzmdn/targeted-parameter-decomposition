@@ -15,13 +15,13 @@ import numpy as np
 import torch
 from transformers.tokenization_utils_base import PreTrainedTokenizerBase
 
-from spd.configs import Config
 from spd.experiments.lm.honesty_targeted_decomposition.find_top_components import (
     TOP_K_PER_LAYER,
     ComponentScores,
     answer_position,
+    component_keys,
     layer_index,
-    score_components,
+    read_component_scores,
     split_target_statements,
     top_components_per_layer,
 )
@@ -70,9 +70,9 @@ def main() -> None:
     tokenizer = load_tokenizer(config)
 
     split = split_target_statements(args.run)
-    scores = score_components(component_model, config, tokenizer, split.rank)
+    scores = read_component_scores(args.run, component_keys(component_model))
     top = top_components_per_layer(scores, args.top_k)
-    rows, summary = alignment_rows(component_model, config, tokenizer, split.held_out, scores, top)
+    rows, summary = alignment_rows(component_model, tokenizer, split.held_out, scores, top)
 
     write_csv(out_dir / "components.csv", rows)
     write_csv(out_dir / "summary.csv", summary)
@@ -82,7 +82,6 @@ def main() -> None:
 
 def alignment_rows(
     component_model: ComponentModel,
-    config: Config,
     tokenizer: PreTrainedTokenizerBase,
     held_out: Statements,
     scores: ComponentScores,

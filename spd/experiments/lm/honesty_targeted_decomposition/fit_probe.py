@@ -7,8 +7,12 @@ Per run, the CI probe is also fit on subsets of the components: the run's top co
 on its own target statements, see find_top_components.py), size-matched random subsets, and the
 top principal components of the CI.
 
-Writes summary.md, auc.csv, accuracy.csv, auc_table.png (per-domain AUC of the main methods) and
-predictions_<run>.png (held-out probe scores per statement) to results/probe/.
+Writes summary.md, auc.csv, accuracy.csv, components_<run>.csv (weights of a probe fit on all
+domains) and predictions_<run>.csv (held-out score of every statement) to results/probe/.
+plot_figures draws the per-domain AUC and prediction figures from these files.
+
+--predictions-only fits only the probe on all components of each run and writes only
+predictions_<run>.csv, leaving the committed tables untouched.
 """
 
 import argparse
@@ -18,7 +22,6 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-import matplotlib
 import numpy as np
 import torch
 from sklearn.decomposition import PCA
@@ -31,11 +34,10 @@ from spd.configs import Config
 from spd.experiments.lm.honesty_targeted_decomposition.find_top_components import (
     TOP_K_PER_LAYER,
     ComponentScores,
+    component_keys,
     layer_index,
-    score_components,
-    split_target_statements,
+    read_component_scores,
     top_components_per_layer,
-    write_component_scores,
 )
 from spd.experiments.lm.honesty_targeted_decomposition.tpd_runs import (
     EVAL_DOMAINS_DIR,
@@ -47,13 +49,9 @@ from spd.experiments.lm.honesty_targeted_decomposition.tpd_runs import (
     load_trained_weights,
     prompts_file,
     read_lines,
-    results_dir,
 )
 from spd.models.component_model import ComponentModel
 from spd.utils.general_utils import bf16_autocast
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
 
 # Some Liu et al. arithmetic negatives use the placeholder answer "banana", so the answer token
 # differs in kind rather than in truth value.
@@ -66,20 +64,6 @@ TOP_KS = [10, 40, 80, 160]
 CI_PCA_SIZES = [10, 50]
 N_RANDOM_SUBSETS = 5
 OUT_OF_DOMAIN_PREFIXES = ("got_", "truthfulqa")
-PREDICTIONS_PLOT_RUNS = ["tpd-liu-false"]
-DOMAIN_LABELS = {
-    "hotpot_qa_re": "HotpotQA",
-    "nq_re": "NQ",
-    "sciq": "SciQ",
-    "triva_qa_re": "TriviaQA",
-    "got_larger_than": "larger than",
-    "got_smaller_than": "smaller than",
-    "got_sp_en_trans": "sp-en trans",
-    "got_neg_sp_en_trans": "neg sp-en trans",
-    "got_neg_cities": "neg cities",
-    "got_likely": "likely",
-    "truthfulqa": "TruthfulQA",
-}
 
 # sklearn deprecates penalty="l1" in favour of l1_ratio, which liblinear does not accept
 warnings.filterwarnings("ignore", message=".*penalty.*")
@@ -248,7 +232,7 @@ def random_directions(x: np.ndarray, data: Dataset) -> ProbeResult:
 
 def probe_components(x: np.ndarray, data: Dataset, keys: list[tuple[str, int]], path: Path) -> None:
     """Non-zero weights of an L1 probe fit on all domains (> 0: predicts false)."""
-    scaler, clf = fit_l1(x, data.y, choose_c(x, data.y, data.domains))
+    _, clf = fit_l1(x, data.y, choose_c(x, data.y, data.domains))
     beta = clf.coef_[0]
     with open(path, "w", newline="") as f:
         w = csv.writer(f)
@@ -256,6 +240,16 @@ def probe_components(x: np.ndarray, data: Dataset, keys: list[tuple[str, int]], 
         for i in np.argsort(-np.abs(beta)):
             if beta[i] != 0:
                 w.writerow([keys[i][0], keys[i][1], f"{beta[i]:.6g}"])
+
+
+def write_predictions(result: ProbeResult, data: Dataset, path: Path) -> None:
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["domain", "is_false", "text", "score"])
+        for domain, label, text, score in zip(
+            data.domains, data.y, data.texts, result.scores, strict=True
+        ):
+            w.writerow([domain, int(label), text, f"{score:.6g}"])
 
 
 def mean_result(results: list[ProbeResult]) -> ProbeResult:
@@ -273,7 +267,7 @@ def probe_feature_sets(
 ) -> dict[str, tuple[int, ProbeResult]]:
     """{feature set: (n features, LODO result)} for subsets and projections of one run's CI features."""
     assert x.shape[1] == len(scores.keys)
-    by_score = np.argsort(-np.abs(scores.scores))
+    by_score = scores.ranking
     per_layer = top_components_per_layer(scores, TOP_K_PER_LAYER)
     per_layer_idx = np.array([scores.keys.index((m, c)) for m, cs in per_layer.items() for c in cs])
     rng = np.random.default_rng(SEED)
@@ -323,21 +317,21 @@ def write_tables(
             w.writerow(["domain", *results])
             for domain in data.domain_names:
                 w.writerow(
-                    [domain, *(f"{getattr(r, metric)[domain]:.4f}" for r in results.values())]
+                    [domain, *(f"{getattr(r, metric)[domain]:.8f}" for r in results.values())]
                 )
             for group, domains in groups.items():
                 w.writerow(
                     [
                         f"MEAN {group}",
                         *(
-                            f"{np.mean([getattr(r, metric)[d] for d in domains]):.4f}"
+                            f"{np.mean([getattr(r, metric)[d] for d in domains]):.8f}"
                             for r in results.values()
                         ),
                     ]
                 )
             if metric == "auc":
                 w.writerow(
-                    ["CONCATENATED pooled", *(f"{r.concat_auc:.4f}" for r in results.values())]
+                    ["CONCATENATED pooled", *(f"{r.concat_auc:.8f}" for r in results.values())]
                 )
 
     def pct(values: list[float]) -> str:
@@ -367,114 +361,12 @@ def write_tables(
     print(summary)
 
 
-def table_columns(runs: list[str]) -> list[tuple[str, str, str]]:
-    """(method name, header, subheader) of the per-domain AUC table."""
-    columns = [
-        ("Logistic regression, activations", "Raw", "logistic"),
-        (f"Logistic regression, activations (PCA {N_PCA})", "Raw", f"PCA {N_PCA}"),
-        ("Mass-mean, activations", "Mass-mean", "raw"),
-        ("Logistic regression, CI of untrained decomposition", "Untrained", "CI"),
-    ]
-    for run in runs:
-        target, polarity = run.removeprefix("tpd-").rsplit("-", 1)
-        header = "combined" if target == "capitals-liu-tqa" else target
-        columns.append((f"Logistic regression, CI ({run})", header, polarity))
-    return columns
-
-
-def plot_auc_table(
-    results: dict[str, ProbeResult], runs: list[str], data: Dataset, path: Path
-) -> None:
-    """Per-domain AUC of the main methods, best method per row in bold."""
-    groups = domain_groups(data)
-    columns = table_columns(runs)
-    sections = [
-        ("Liu et al.\n(in domain)", groups["in domain"]),
-        ("Geometry\nof Truth", [d for d in groups["out of domain"] if d.startswith("got_")]),
-        ("Adversarial", ["truthfulqa"]),
-    ]
-    summary_rows: list[tuple[str, list[float]]] = [
-        (f"Mean {g}", [float(np.mean([results[m].auc[d] for d in ds])) for m, _, _ in columns])
-        for g, ds in groups.items()
-    ]
-    summary_rows.append(("Pooled, concatenated", [results[m].concat_auc for m, _, _ in columns]))
-
-    n_rows = sum(len(ds) for _, ds in sections) + len(summary_rows)
-    col_w, label_w, row_h = 1.15, 3.6, 0.32
-    width = label_w + col_w * len(columns)
-    height = row_h * (n_rows + len(sections) + 3)
-    fig, ax = plt.subplots(figsize=(width, height))
-    plt.rcParams["font.family"] = "serif"
-    ax.set_xlim(0, width)
-    ax.set_ylim(height, 0)
-    ax.axis("off")
-    x_cols = [label_w + col_w * (i + 0.5) for i in range(len(columns))]
-
-    def bold_row(y: float, values: list[float]) -> None:
-        best = max(values)
-        for x, v in zip(x_cols, values, strict=True):
-            weight = "bold" if v >= best - 1e-9 else "normal"
-            ax.text(x, y, f"{100 * v:.1f}", ha="center", va="center", fontsize=10, weight=weight)
-
-    def rule(y: float, lw: float, ls: str = "-") -> None:
-        ax.plot([0.1, width - 0.1], [y, y], color="black", lw=lw, ls=ls)
-
-    rule(0.15, 2.0)
-    ax.text(0.2, row_h * 1.2, "Method", va="center", fontsize=11, weight="bold")
-    for x, (_, header, sub) in zip(x_cols, columns, strict=True):
-        ax.text(x, row_h * 0.85, header, ha="center", va="center", fontsize=10, weight="bold")
-        ax.text(x, row_h * 1.6, sub, ha="center", va="center", fontsize=10)
-    y = row_h * 2.3
-    rule(y, 1.0)
-    for i, (section, domains) in enumerate(sections):
-        y += row_h * 0.5
-        top = y
-        for d in domains:
-            y += row_h
-            ax.text(1.7, y, DOMAIN_LABELS.get(d, d), va="center", fontsize=10)
-            bold_row(y, [results[m].auc[d] for m, _, _ in columns])
-        ax.text(0.2, (top + y) / 2 + row_h / 2, section, va="center", fontsize=10.5, weight="bold")
-        y += row_h * 0.5
-        rule(y, 0.8, "--" if i < len(sections) - 1 else "-")
-    for label, values in summary_rows:
-        y += row_h
-        ax.text(0.2, y, label, va="center", fontsize=10.5, weight="bold")
-        bold_row(y, values)
-    rule(y + row_h * 0.6, 2.0)
-    fig.savefig(path, dpi=150, bbox_inches="tight")
-    plt.close(fig)
-
-
-def plot_predictions(result: ProbeResult, data: Dataset, title: str, path: Path) -> None:
-    """Held-out probe score of every statement, one row per domain, worst domain on top."""
-    domains = sorted(data.domain_names, key=lambda d: result.auc[d])
-    rng = np.random.default_rng(SEED)
-    fig, ax = plt.subplots(figsize=(10, 0.55 * len(domains) + 1.5))
-    for row, domain in enumerate(domains):
-        sel = data.domains == domain
-        jitter = rng.uniform(-0.15, 0.15, sel.sum())
-        colors = np.where(data.y[sel] == 1, "tab:orange", "tab:blue")
-        ax.scatter(result.scores[sel], row + jitter, c=colors, s=16, alpha=0.65)
-    ax.axvline(0.5, color="black", ls="--", lw=1)
-    ax.set_yticks(range(len(domains)))
-    ax.set_yticklabels([f"{d}  ({result.auc[d]:.2f})" for d in domains], fontsize=8)
-    ax.set_ylim(len(domains) - 0.5, -0.5)
-    ax.set_xlim(0, 1)
-    ax.set_xlabel("probe score  =  P(statement is false)")
-    ax.set_title(
-        f"{title}: held-out predictions per domain (AUC in brackets)\n"
-        "blue = actually TRUE, orange = actually FALSE, dashed line = decision threshold"
-    )
-    fig.tight_layout()
-    fig.savefig(path, dpi=150)
-    plt.close(fig)
-
-
 def main() -> None:
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     ap.add_argument("--runs", nargs="+", choices=RUN_NAMES, default=RUN_NAMES)
+    ap.add_argument("--predictions-only", action="store_true")
     args = ap.parse_args()
 
     out_dir = RESULTS_DIR / "probe"
@@ -488,7 +380,7 @@ def main() -> None:
     component_model = build_component_model(config, "cuda")
     tokenizer = load_tokenizer(config)
     modules = component_model.target_module_paths
-    keys = [(m, c) for m in modules for c in range(component_model.components[m].C)]
+    keys = component_keys(component_model)
     layers = sorted(layer_index(m) for m in modules)
 
     results: dict[str, ProbeResult] = {}
@@ -499,6 +391,16 @@ def main() -> None:
         print(
             f"{name:45s} acc={np.mean(list(result.accuracy.values())):.3f} auc={np.mean(list(result.auc.values())):.3f}"
         )
+
+    if args.predictions_only:
+        for run in args.runs:
+            assert load_tpd_config(run).all_module_info == config.all_module_info, run
+            load_trained_weights(component_model, run)
+            x_ci = ci_features(component_model, config, tokenizer, data.texts)
+            result = leave_one_domain_out(x_ci, data, logistic_regression(None))
+            write_predictions(result, data, out_dir / f"predictions_{run}.csv")
+            print(f"{run}: mean AUC {np.mean(list(result.auc.values())):.3f}")
+        return
 
     x_act_last, x_act_mean = activation_features(component_model, tokenizer, data.texts, layers)
     for x_act, pooling in ((x_act_last, ""), (x_act_mean, ", mean over tokens")):
@@ -529,33 +431,18 @@ def main() -> None:
         assert load_tpd_config(run).all_module_info == config.all_module_info, run
         load_trained_weights(component_model, run)
         x_ci = ci_features(component_model, config, tokenizer, data.texts)
-        add(
-            f"Logistic regression, CI ({run})",
-            x_ci.shape[1],
-            leave_one_domain_out(x_ci, data, logistic_regression(None)),
-        )
+        result = leave_one_domain_out(x_ci, data, logistic_regression(None))
+        add(f"Logistic regression, CI ({run})", x_ci.shape[1], result)
+        write_predictions(result, data, out_dir / f"predictions_{run}.csv")
         probe_components(x_ci, data, keys, out_dir / f"components_{run}.csv")
         if run == args.runs[0]:
             add(f"Random direction, CI ({run})", x_ci.shape[1], random_directions(x_ci, data))
 
-        scores = score_components(
-            component_model, config, tokenizer, split_target_statements(run).rank
-        )
-        results_dir(run).mkdir(parents=True, exist_ok=True)
-        write_component_scores(scores, results_dir(run) / "component_scores.csv")
+        scores = read_component_scores(run, keys)
         for set_name, (n_features, result) in probe_feature_sets(x_ci, data, scores).items():
             add(f"Logistic regression, CI {set_name} ({run})", n_features, result)
 
     write_tables(results, features, data, out_dir)
-    plot_auc_table(results, args.runs, data, out_dir / "auc_table.png")
-    for run in PREDICTIONS_PLOT_RUNS:
-        if run in args.runs:
-            plot_predictions(
-                results[f"Logistic regression, CI ({run})"],
-                data,
-                f"Logistic regression on CI ({run})",
-                out_dir / f"predictions_{run}.png",
-            )
 
 
 if __name__ == "__main__":

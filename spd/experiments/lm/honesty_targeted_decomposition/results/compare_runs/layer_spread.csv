@@ -1,0 +1,11 @@
+run,n_false_preferring,n_layers,layers
+tpd-capitals-true,0,0,
+tpd-capitals-false,17,7,13 14 15 16 17 17 18 19
+tpd-liu-true,274,6,12 13 13 13 14 18 20 21
+tpd-liu-false,674,8,12 13 15 16 17 18 19 21
+tpd-tqa-true,241,7,12 13 13 14 16 19 20 21
+tpd-tqa-false,598,6,12 15 18 19 19 20 20 21
+tpd-capitals-liu-tqa-true,344,7,12 14 14 16 17 18 19 21
+tpd-capitals-liu-tqa-false,649,6,16 17 18 18 19 19 20 21
+tpd-capitals-both,35,4,16 16 17 18 18 18 19 19
+tpd-liu-both,445,7,14 15 16 18 19 20 20 21

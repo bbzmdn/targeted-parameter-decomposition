@@ -14,12 +14,12 @@ from spd.experiments.lm.honesty_targeted_decomposition.find_top_components impor
     TOP_K_PER_LAYER,
     answer_position,
     answer_token_ci,
+    component_keys,
     layer_index,
-    score_components,
+    read_component_scores,
     split_target_statements,
     token_ci,
     top_components_per_layer,
-    write_component_scores,
 )
 from spd.experiments.lm.honesty_targeted_decomposition.tpd_runs import (
     RUN_NAMES,
@@ -60,8 +60,7 @@ def main() -> None:
     tokenizer = load_tokenizer(config)
 
     split = split_target_statements(args.run)
-    scores = score_components(component_model, config, tokenizer, split.rank)
-    write_component_scores(scores, results_dir(args.run) / "component_scores.csv")
+    scores = read_component_scores(args.run, component_keys(component_model))
     top = top_components_per_layer(scores, args.top_k)
     held_out_ci = {
         p: answer_token_ci(component_model, config, tokenizer, lines)

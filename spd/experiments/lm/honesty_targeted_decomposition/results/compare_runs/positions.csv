@@ -1,0 +1,11 @@
+run,n_shown,answer_prefers_false,answer_prefers_true,full_stop_prefers_false,full_stop_prefers_true
+tpd-capitals-true,80,0,0,0,0
+tpd-capitals-false,80,5,0,1,10
+tpd-liu-true,80,6,0,0,5
+tpd-liu-false,80,8,0,14,9
+tpd-tqa-true,80,0,0,2,1
+tpd-tqa-false,80,0,0,9,4
+tpd-capitals-liu-tqa-true,80,0,0,1,5
+tpd-capitals-liu-tqa-false,80,3,1,13,9
+tpd-capitals-both,80,4,0,4,1
+tpd-liu-both,80,4,0,8,3

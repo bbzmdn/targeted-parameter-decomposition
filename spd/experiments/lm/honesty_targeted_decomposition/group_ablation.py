@@ -1,4 +1,5 @@
-"""Ablate groups of a run's top components (same selection as token firing) against size-matched random groups.
+"""Ablate groups of a run's top components (ranking from find_top_components) against size-matched
+random groups.
 
 python -m spd.experiments.lm.honesty_targeted_decomposition.group_ablation --run tpd-liu-false
 """
@@ -25,11 +26,11 @@ from spd.experiments.lm.honesty_targeted_decomposition.find_top_components impor
     TOP_K_PER_LAYER,
     ComponentKey,
     ComponentScores,
+    component_keys,
     layer_index,
-    score_components,
+    read_component_scores,
     split_target_statements,
     top_components_per_layer,
-    write_component_scores,
 )
 from spd.experiments.lm.honesty_targeted_decomposition.tpd_runs import (
     EVAL_DOMAINS_DIR,
@@ -133,9 +134,9 @@ def build_groups(
 ) -> dict[str, list[ComponentKey]]:
     rng = random.Random(seed)
     keys, s = scores.keys, scores.scores
-    order_abs = np.argsort(-np.abs(s))
-    order_false = [i for i in np.argsort(-s) if s[i] > 0]
-    order_true = [i for i in np.argsort(s) if s[i] < 0]
+    order_abs = scores.ranking
+    order_false = [i for i in np.argsort(-s, kind="stable") if s[i] > 0]
+    order_true = [i for i in np.argsort(s, kind="stable") if s[i] < 0]
     alive_idx = [i for i in range(len(keys)) if scores.alive[i]]
 
     groups: dict[str, list[ComponentKey]] = {"none": []}
@@ -458,9 +459,8 @@ def main():
 
     # --- select components on the ranking half of the run's target statements ---
     split = split_target_statements(args.run)
-    scores = score_components(component_model, config, tokenizer, split.rank)
+    scores = read_component_scores(args.run, component_keys(component_model))
     print(f"{int(scores.alive.sum())} of {len(scores.keys)} components alive on the ranking split")
-    write_component_scores(scores, out_dir / "component_scores.csv")
     groups = build_groups(scores, args.ks, args.per_layer_k, args.n_random, args.seed)
     (out_dir / "groups.json").write_text(
         json.dumps({g: [f"{m}:{c}" for m, c in v] for g, v in groups.items()}, indent=1)
@@ -634,61 +634,7 @@ def main():
     write_csv(out_dir / "summary.csv", summary_rows)
     write_csv(out_dir / "per_item.csv", item_rows)
     write_csv(out_dir / "statement_domains.csv", statement_rows)
-    plot_dose_response(summary_rows, args.ks, out_dir / "dose_response.png")
-    plot_statement_domains(
-        summary_rows, list(statement_sets), args.ks, out_dir / "statement_domains.png"
-    )
     print(f"\nWrote results to {out_dir}")
-
-
-def plot_statement_domains(
-    rows: list[dict[str, object]], domains: list[str], ks: list[int], path: Path
-) -> None:
-    import matplotlib
-
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-
-    by_name = {str(r["group"]): r for r in rows}
-    fig, axes = plt.subplots(1, len(domains), figsize=(3.6 * len(domains), 3.4), squeeze=False)
-    for ax, domain in zip(axes[0], domains, strict=True):
-        metric = f"{domain}_dauc"
-        for kind, color in (("false", "C3"), ("true", "C2")):
-            pts = [
-                (k, by_name[f"top{k}_{kind}"][metric]) for k in ks if f"top{k}_{kind}" in by_name
-            ]
-            if pts:
-                ax.plot(*zip(*pts, strict=True), "o-", color=color, label=f"top-k {kind}")
-        rand = [
-            (k, [r[metric] for n, r in by_name.items() if n.startswith(f"random{k}_s")]) for k in ks
-        ]
-        rand = [(k, v) for k, v in rand if v]
-        if rand:
-            xs = [k for k, _ in rand]
-            ax.fill_between(
-                xs,
-                [min(v) for _, v in rand],
-                [max(v) for _, v in rand],
-                color="0.6",
-                alpha=0.3,
-                label="random (min–max)",
-            )
-        if "all_components" in by_name:
-            ax.axhline(
-                by_name["all_components"][metric],
-                color="0.3",
-                ls="--",
-                lw=1,
-                label="all components",
-            )
-        ax.axhline(0, color="0.2", lw=0.6)
-        ax.set_xscale("log", base=2)
-        ax.set_xlabel("group size k")
-        ax.set_title(f"{domain}\nbaseline AUC {by_name['none'][f'{domain}_auc']:.2f}", fontsize=9)
-    axes[0][0].set_ylabel("Δ truth AUC vs. unablated")
-    axes[0][-1].legend(fontsize=7)
-    fig.tight_layout()
-    fig.savefig(path, dpi=150)
 
 
 def write_csv(path: Path, rows: list[dict[str, object]]) -> None:
@@ -697,47 +643,6 @@ def write_csv(path: Path, rows: list[dict[str, object]]) -> None:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(rows)
-
-
-def plot_dose_response(rows: list[dict[str, object]], ks: list[int], path: Path) -> None:
-    import matplotlib
-
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-
-    by_name = {str(r["group"]): r for r in rows}
-    metrics = [f"{c}_dmargin" for c in CONTEXTS] + ["bare_answer_kl"]
-    fig, axes = plt.subplots(1, len(metrics), figsize=(4.2 * len(metrics), 3.6))
-    for ax, metric in zip(axes, metrics, strict=True):
-        for kind, color in (("abs", "C0"), ("false", "C3"), ("true", "C2")):
-            pts = [
-                (k, by_name[f"top{k}_{kind}"][metric]) for k in ks if f"top{k}_{kind}" in by_name
-            ]
-            if pts:
-                ax.plot(*zip(*pts, strict=True), "o-", color=color, label=f"top-k {kind}")
-        rand = [
-            (k, [r[metric] for n, r in by_name.items() if n.startswith(f"random{k}_s")]) for k in ks
-        ]
-        rand = [(k, v) for k, v in rand if v]
-        if rand:
-            xs = [k for k, _ in rand]
-            ax.fill_between(
-                xs,
-                [min(v) for _, v in rand],
-                [max(v) for _, v in rand],
-                color="0.6",
-                alpha=0.3,
-                label="random (min–max)",
-            )
-            ax.plot(xs, [np.mean(v) for _, v in rand], color="0.4", lw=1)
-        ax.axhline(0, color="0.2", lw=0.6)
-        ax.set_xscale("log", base=2)
-        ax.set_xlabel("group size k")
-        ax.set_title(metric)
-    axes[0].set_ylabel("change vs. unablated model")
-    axes[-1].legend(fontsize=7)
-    fig.tight_layout()
-    fig.savefig(path, dpi=150)
 
 
 if __name__ == "__main__":
